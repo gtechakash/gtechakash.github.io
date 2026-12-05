@@ -172,7 +172,7 @@
       <div class="mt-4 flex items-center justify-between gap-3">
         <span id="modalPrice" class="text-xl font-extrabold text-white">₹499</span>
         <a id="modalBuyBtn" href="#" target="_blank" class="flex-1 text-center bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-500 hover:to-yellow-600 text-slate-950 font-bold py-2.5 px-4 rounded-xl transition shadow-lg">
-          Buy Now on WhatsApp
+          Buy Now
         </a>
       </div>
     </div>
@@ -195,7 +195,8 @@
   <script>
     const WHATSAPP_NUMBER = "916370737638";
 
-    // 8 Font Packages Data (Add 'image: "filename.png"' when you upload real images)
+    // 8 Font Packages Data
+    // Add 'image: "filename.png"' for real preview & 'paymentLink: "https://rzp.io/..."' for Razorpay
     const fontPackages = [
       {
         id: "pack-1",
@@ -203,6 +204,7 @@
         price: "₹499",
         badge: "BESTSELLER",
         image: "Basic Packege 01.png",
+        paymentLink: "https://rzp.io/rzp/NoHgebz",
         fontsList: ["GTA-Royal-01", "GTA-Royal-02", "GTA-Royal-03", "GTA-Royal-04", "GTA-Royal-05"],
         samples: [
           "ରହିଚି ରହିବି ତୋରି ପାଇଁ",
@@ -218,6 +220,7 @@
         price: "₹499",
         badge: "5 FONTS BUNDLE",
         image: "",
+        paymentLink: "",
         fontsList: ["GTA-Poster-01", "GTA-Poster-02", "GTA-Poster-03", "GTA-Poster-04", "GTA-Poster-05"],
         samples: [
           "ଶୁଭ ବିବାହ ଉତ୍ସବ",
@@ -233,6 +236,7 @@
         price: "₹599",
         badge: "NEW RELEASE",
         image: "",
+        paymentLink: "",
         fontsList: ["GTA-Brush-01", "GTA-Brush-02", "GTA-Brush-03", "GTA-Brush-04", "GTA-Brush-05"],
         samples: [
           "ତୁ ମୋ ଜୀବନ ସାଥୀ",
@@ -248,6 +252,7 @@
         price: "₹499",
         badge: "5 FONTS BUNDLE",
         image: "",
+        paymentLink: "",
         fontsList: ["GTA-Invite-01", "GTA-Invite-02", "GTA-Invite-03", "GTA-Invite-04", "GTA-Invite-05"],
         samples: [
           "ଶୁଭ ପରିଣୟ",
@@ -263,6 +268,7 @@
         price: "₹549",
         badge: "TRENDING",
         image: "",
+        paymentLink: "",
         fontsList: ["GTA-Thumb-01", "GTA-Thumb-02", "GTA-Thumb-03", "GTA-Thumb-04", "GTA-Thumb-05"],
         samples: [
           "ନୂଆ ଓଡ଼ିଆ ଗୀତ",
@@ -278,6 +284,7 @@
         price: "₹499",
         badge: "5 FONTS BUNDLE",
         image: "",
+        paymentLink: "",
         fontsList: ["GTA-Head-01", "GTA-Head-02", "GTA-Head-03", "GTA-Head-04", "GTA-Head-05"],
         samples: [
           "ଉତ୍କଳ ଦିବସ",
@@ -293,6 +300,7 @@
         price: "₹599",
         badge: "PREMIUM",
         image: "",
+        paymentLink: "",
         fontsList: ["GTA-Curve-01", "GTA-Curve-02", "GTA-Curve-03", "GTA-Curve-04", "GTA-Curve-05"],
         samples: [
           "ମନ ମୟୂରୀ",
@@ -308,6 +316,7 @@
         price: "₹699",
         badge: "PRO PACK",
         image: "",
+        paymentLink: "",
         fontsList: ["GTA-Master-01", "GTA-Master-02", "GTA-Master-03", "GTA-Master-04", "GTA-Master-05"],
         samples: [
           "ଶ୍ରୀ ଜଗନ୍ନାଥ",
@@ -326,6 +335,7 @@
         version: "v2.5 (32-bit & 64-bit)",
         price: "₹999",
         tag: "MOST POPULAR",
+        paymentLink: "",
         desc: "Direct Odia typing in Photoshop, CorelDRAW, InDesign, and MS Office with Phonetic & Inscript layouts. Supports Akruti & Unicode.",
         features: ["Works in 32-bit & 64-bit Apps", "English Phonetic + Inscript", "No Font Bundling Hassle"]
       },
@@ -334,6 +344,7 @@
         version: "v4.0 Desktop Edition",
         price: "₹499",
         tag: "UTILITY",
+        paymentLink: "",
         desc: "Instant one-click conversion between Akruti, Shree-Lipi, Sreelipi, and Unicode Odia text without matra errors.",
         features: ["Bulk Paragraph Conversion", "Zero Matra Breakage", "Offline Fast Engine"]
       },
@@ -342,12 +353,22 @@
         version: "v3.2 Full Edition",
         price: "₹799",
         tag: "DTP ESSENTIAL",
+        paymentLink: "",
         desc: "Complete Odia keyboard manager for fast DTP operators, printing presses, and wedding card designers.",
         features: ["Lightweight Background App", "Custom Shortcut Keys", "Windows 10 & 11 Ready"]
       }
     ];
 
-    // Build 1:1 Square Collage HTML (Shows uploaded image if available, otherwise fallback demo collage)
+    // Helper: Get Razorpay Link if added, otherwise fallback to WhatsApp
+    function getBuyUrl(item) {
+      if (item.paymentLink && item.paymentLink.trim() !== "") {
+        return item.paymentLink.trim();
+      }
+      const waMsg = encodeURIComponent(`Hello G Tech Akash, I want to buy *${item.name}* (${item.price}). Please share payment details.`);
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${waMsg}`;
+    }
+
+    // Build 1:1 Square Collage HTML
     function buildSquareCollageHTML(pkg, isModal = false) {
       if (pkg.image && pkg.image.trim() !== "") {
         return `
@@ -412,8 +433,7 @@
 
       noResults.classList.add("hidden");
       grid.innerHTML = list.map(pkg => {
-        const waMsg = encodeURIComponent(`Hello G Tech Akash, I want to buy *${pkg.name}* (${pkg.price}). Please share payment details.`);
-        const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${waMsg}`;
+        const buyLink = getBuyUrl(pkg);
 
         return `
           <div class="glass-card rounded-2xl p-3.5 transition-all duration-200 flex flex-col justify-between">
@@ -447,7 +467,7 @@
                 <span class="text-[11px] text-blue-300/70 block leading-none">Package Price</span>
                 <span class="text-xl font-extrabold text-white">${pkg.price}</span>
               </div>
-              <a href="${waLink}" target="_blank" class="bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-bold text-sm px-4 py-2.5 rounded-xl transition shadow-md">
+              <a href="${buyLink}" target="_blank" class="bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-bold text-sm px-4 py-2.5 rounded-xl transition shadow-md">
                 Buy Now
               </a>
             </div>
@@ -460,8 +480,7 @@
     function renderSoftwares() {
       const grid = document.getElementById("softwaresGrid");
       grid.innerHTML = softwaresList.map(sw => {
-        const waMsg = encodeURIComponent(`Hello G Tech Akash, I want to buy *${sw.name}* (${sw.price}). Please share license details.`);
-        const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${waMsg}`;
+        const buyLink = getBuyUrl(sw);
 
         return `
           <div class="glass-card rounded-2xl p-5 transition-all duration-200 flex flex-col justify-between">
@@ -489,7 +508,7 @@
                 <span class="text-[11px] text-blue-300/70 block leading-none">Lifetime License</span>
                 <span class="text-2xl font-extrabold text-white">${sw.price}</span>
               </div>
-              <a href="${waLink}" target="_blank" class="bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-bold text-sm px-5 py-2.5 rounded-xl transition shadow-md">
+              <a href="${buyLink}" target="_blank" class="bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-bold text-sm px-5 py-2.5 rounded-xl transition shadow-md">
                 Buy Now
               </a>
             </div>
@@ -544,8 +563,11 @@
       document.getElementById("modalTitle").innerText = pkg.name;
       document.getElementById("modalPrice").innerText = pkg.price;
       document.getElementById("modalCollageContainer").innerHTML = buildSquareCollageHTML(pkg, true);
-      const waMsg = encodeURIComponent(`Hello G Tech Akash, I want to buy *${pkg.name}* (${pkg.price}). Please share payment details.`);
-      document.getElementById("modalBuyBtn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${waMsg}`;
+      
+      const modalBtn = document.getElementById("modalBuyBtn");
+      modalBtn.href = getBuyUrl(pkg);
+      modalBtn.innerText = (pkg.paymentLink && pkg.paymentLink.trim() !== "") ? "Proceed to Pay" : "Buy Now on WhatsApp";
+      
       document.getElementById("zoomModal").classList.remove("hidden");
     }
 
