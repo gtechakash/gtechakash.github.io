@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>G Tech Akash | Odia Calligraphy Font Packages & DTP Softwares</title>
-  <meta name="description" content="Official store of G Tech Akash. Buy 5-Font Odia Calligraphy Packages (Akruti 6.0/7.0 compatible) and Odia DTP softwares like Akshar Pro IME, Odia Converter, and Lekha Odia." />
+  <meta name="description" content="Official store of G Tech Akash. Buy 5-Font Odia Calligraphy Packages (Type In Akruti 6.0/7.0) and Odia DTP softwares." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,11 +69,9 @@
   <!-- Top Navbar -->
   <header class="sticky top-0 z-40 bg-[#07162b]/90 backdrop-blur-md border-b border-blue-800/60 shadow-lg">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <!-- Brand -->
-      <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('fonts')">
-        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-400 to-yellow-600 flex items-center justify-center text-slate-950 font-extrabold text-lg shadow-md">
-          G
-        </div>
+      <!-- Brand with Your Uploaded Logo.png -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('fonts')">
+        <img src="Logo.png" alt="G Tech Akash Logo" class="w-11 h-11 rounded-full object-cover border-2 border-sky-400 shadow-md bg-black" />
         <div>
           <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white leading-none">G Tech Akash</h1>
           <p class="text-[11px] text-amber-400 font-semibold tracking-wide mt-0.5">ODIA FONTS & SOFTWARE STORE</p>
@@ -106,7 +104,7 @@
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-7 pb-5 border-b border-blue-800/50">
         <div>
           <span class="inline-block px-3 py-0.5 rounded-full text-xs font-bold bg-blue-900/80 text-sky-300 border border-sky-500/40 mb-2">
-            AKRUTI 6.0 / 7.0 COMPATIBLE
+            TYPE IN AKRUTI 6.0 / 7.0
           </span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Odia Calligraphy Fonts For PC</h2>
           <p class="text-sm text-blue-200/80 mt-1">Each package includes 5 premium Odia calligraphy fonts. Click any square preview to zoom.</p>
@@ -118,7 +116,7 @@
             type="text"
             id="searchInput"
             oninput="filterProducts()"
-            placeholder="Search package, font style, or price..."
+            placeholder="Search package, style, or price..."
             class="w-full pl-10 pr-4 py-2.5 bg-[#0c2344]/90 border border-blue-600/60 rounded-xl text-sm text-white placeholder-blue-300/60 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400 shadow-inner"
           />
           <svg class="w-4 h-4 text-sky-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -162,7 +160,7 @@
       <div class="flex items-center justify-between mb-3">
         <div>
           <h3 id="modalTitle" class="text-base font-bold text-amber-300">Package Preview</h3>
-          <p class="text-xs text-blue-300">G Tech Akash (Akruti 6.0 / 7.0)</p>
+          <p class="text-xs text-blue-300">G Tech Akash • Type In Akruti 6.0 / 7.0</p>
         </div>
         <button onclick="closeZoomModal()" class="w-8 h-8 rounded-full bg-blue-900/80 text-white hover:bg-blue-800 flex items-center justify-center font-bold border border-blue-600/50">
           ✕
@@ -181,9 +179,12 @@
   <!-- Footer -->
   <footer class="bg-[#040c18] text-blue-200/80 border-t border-blue-900/60 mt-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="text-center sm:text-left">
-        <p class="text-white font-bold text-base">G Tech Akash</p>
-        <p class="text-xs text-blue-300/70 mt-0.5">Odia Calligraphy Fonts & Professional DTP Utilities</p>
+      <div class="text-center sm:text-left flex items-center gap-3">
+        <img src="Logo.png" alt="G Tech Akash" class="w-9 h-9 rounded-full object-cover border border-sky-400/60 bg-black hidden sm:block" />
+        <div>
+          <p class="text-white font-bold text-base">G Tech Akash</p>
+          <p class="text-xs text-blue-300/70 mt-0.5">Odia Calligraphy Fonts & Professional DTP Utilities</p>
+        </div>
       </div>
       <div class="text-center sm:text-right text-xs text-blue-300/70">
         <p>WhatsApp Order & Support: <a href="https://wa.me/916370737638" target="_blank" class="text-amber-400 font-semibold hover:underline">+91 6370737638</a></p>
@@ -195,17 +196,16 @@
   <script>
     const WHATSAPP_NUMBER = "916370737638";
 
-    // 8 Font Packages Data
-    // Add 'image: "filename.png"' for real preview & 'paymentLink: "https://rzp.io/..."' for Razorpay
+    // 8 Font Packages Data (First 4 are Basic Packages)
     const fontPackages = [
       {
         id: "pack-1",
-        name: "Calligraphy Pack 01 — Royal Wedding",
+        name: "Basic Package 01 — Odia Calligraphy",
         price: "₹499",
-        badge: "BESTSELLER",
+        badge: "BASIC PACK 01",
+        subtitle: "Type In Akruti 6.0 / 7.0",
         image: "Basic Packege 01.png",
         paymentLink: "https://rzp.io/rzp/NoHgebz",
-        fontsList: ["GTA-Royal-01", "GTA-Royal-02", "GTA-Royal-03", "GTA-Royal-04", "GTA-Royal-05"],
         samples: [
           "ରହିଚି ରହିବି ତୋରି ପାଇଁ",
           "ତୋରି ପାଇଁ ତୋ ପାଇଁ",
@@ -216,12 +216,12 @@
       },
       {
         id: "pack-2",
-        name: "Calligraphy Pack 02 — Poster & Banner",
+        name: "Basic Package 02 — Odia Calligraphy",
         price: "₹499",
-        badge: "5 FONTS BUNDLE",
+        badge: "BASIC PACK 02",
+        subtitle: "Type In Akruti 6.0 / 7.0",
         image: "",
         paymentLink: "",
-        fontsList: ["GTA-Poster-01", "GTA-Poster-02", "GTA-Poster-03", "GTA-Poster-04", "GTA-Poster-05"],
         samples: [
           "ଶୁଭ ବିବାହ ଉତ୍ସବ",
           "ଆମନ୍ତ୍ରଣ ପତ୍ର",
@@ -232,12 +232,12 @@
       },
       {
         id: "pack-3",
-        name: "Calligraphy Pack 03 — Modern Brush",
+        name: "Basic Package 03 — Odia Calligraphy",
         price: "₹599",
-        badge: "NEW RELEASE",
+        badge: "BASIC PACK 03",
+        subtitle: "Type In Akruti 6.0 / 7.0",
         image: "",
         paymentLink: "",
-        fontsList: ["GTA-Brush-01", "GTA-Brush-02", "GTA-Brush-03", "GTA-Brush-04", "GTA-Brush-05"],
         samples: [
           "ତୁ ମୋ ଜୀବନ ସାଥୀ",
           "ହୃଦୟର ସ୍ପନ୍ଦନ",
@@ -248,12 +248,12 @@
       },
       {
         id: "pack-4",
-        name: "Calligraphy Pack 04 — Classic Invitation",
+        name: "Basic Package 04 — Odia Calligraphy",
         price: "₹499",
-        badge: "5 FONTS BUNDLE",
+        badge: "BASIC PACK 04",
+        subtitle: "Type In Akruti 6.0 / 7.0",
         image: "",
         paymentLink: "",
-        fontsList: ["GTA-Invite-01", "GTA-Invite-02", "GTA-Invite-03", "GTA-Invite-04", "GTA-Invite-05"],
         samples: [
           "ଶୁଭ ପରିଣୟ",
           "ବଧୂ ବରଣ",
@@ -267,9 +267,9 @@
         name: "Calligraphy Pack 05 — YouTube & Thumbnail",
         price: "₹549",
         badge: "TRENDING",
+        subtitle: "Type In Akruti 6.0 / 7.0",
         image: "",
         paymentLink: "",
-        fontsList: ["GTA-Thumb-01", "GTA-Thumb-02", "GTA-Thumb-03", "GTA-Thumb-04", "GTA-Thumb-05"],
         samples: [
           "ନୂଆ ଓଡ଼ିଆ ଗୀତ",
           "ସୁପରହିଟ୍ ଭଜନ",
@@ -283,9 +283,9 @@
         name: "Calligraphy Pack 06 — Stylish Headline",
         price: "₹499",
         badge: "5 FONTS BUNDLE",
+        subtitle: "Type In Akruti 6.0 / 7.0",
         image: "",
         paymentLink: "",
-        fontsList: ["GTA-Head-01", "GTA-Head-02", "GTA-Head-03", "GTA-Head-04", "GTA-Head-05"],
         samples: [
           "ଉତ୍କଳ ଦିବସ",
           "ରଜ ପର୍ବ ଶୁଭେଚ୍ଛା",
@@ -299,9 +299,9 @@
         name: "Calligraphy Pack 07 — Artistic Curve",
         price: "₹599",
         badge: "PREMIUM",
+        subtitle: "Type In Akruti 6.0 / 7.0",
         image: "",
         paymentLink: "",
-        fontsList: ["GTA-Curve-01", "GTA-Curve-02", "GTA-Curve-03", "GTA-Curve-04", "GTA-Curve-05"],
         samples: [
           "ମନ ମୟୂରୀ",
           "ପ୍ରିୟା ମୋର",
@@ -315,9 +315,9 @@
         name: "Calligraphy Pack 08 — Grand DTP Master",
         price: "₹699",
         badge: "PRO PACK",
+        subtitle: "Type In Akruti 6.0 / 7.0",
         image: "",
         paymentLink: "",
-        fontsList: ["GTA-Master-01", "GTA-Master-02", "GTA-Master-03", "GTA-Master-04", "GTA-Master-05"],
         samples: [
           "ଶ୍ରୀ ଜଗନ୍ନାଥ",
           "ମହାପ୍ରଭୁଙ୍କ କୃପା",
@@ -448,7 +448,7 @@
                 </div>
               </div>
 
-              <!-- Title & Font Count -->
+              <!-- Title & Type In Akruti Label -->
               <div class="mt-3.5">
                 <div class="flex items-center justify-between gap-2">
                   <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-400/30">
@@ -457,7 +457,7 @@
                   <span class="text-xs font-medium text-blue-300">5 Fonts</span>
                 </div>
                 <h3 class="text-base font-bold text-white mt-1.5 leading-snug">${pkg.name}</h3>
-                <p class="text-xs text-blue-200/70 mt-1 truncate">Includes: ${pkg.fontsList.join(", ")}</p>
+                <p class="text-xs text-amber-300/90 font-medium mt-1">${pkg.subtitle}</p>
               </div>
             </div>
 
@@ -524,7 +524,7 @@
         pkg.name.toLowerCase().includes(query) ||
         pkg.price.toLowerCase().includes(query) ||
         pkg.badge.toLowerCase().includes(query) ||
-        pkg.fontsList.some(f => f.toLowerCase().includes(query)) ||
+        pkg.subtitle.toLowerCase().includes(query) ||
         pkg.samples.some(s => s.includes(query))
       );
       renderPackages(filtered);
