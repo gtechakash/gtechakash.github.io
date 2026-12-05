@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>G Tech Akash | Odia Calligraphy Font Packages & DTP Softwares</title>
-  <meta name="description" content="Official store of G Tech Akash. Buy Odia Calligraphy Fonts For PC (Akruti 6.0/7.0 compatible) and Odia DTP softwares like Akshar Pro IME, Odia Converter, and Lekha Odia." />
+  <meta name="description" content="Official store of G Tech Akash. Buy 5-Font Odia Calligraphy Packages (Akruti 6.0/7.0 compatible) and Odia DTP softwares like Akshar Pro IME, Odia Converter, and Lekha Odia." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -162,7 +162,7 @@
       <div class="flex items-center justify-between mb-3">
         <div>
           <h3 id="modalTitle" class="text-base font-bold text-amber-300">Package Preview</h3>
-          <p class="text-xs text-blue-300">DEMO ONLY — G Tech Akash (Akruti 6.0/7.0)</p>
+          <p class="text-xs text-blue-300">G Tech Akash (Akruti 6.0 / 7.0)</p>
         </div>
         <button onclick="closeZoomModal()" class="w-8 h-8 rounded-full bg-blue-900/80 text-white hover:bg-blue-800 flex items-center justify-center font-bold border border-blue-600/50">
           ✕
@@ -195,13 +195,14 @@
   <script>
     const WHATSAPP_NUMBER = "916370737638";
 
-    // 8 Font Packages Data (Each contains 5 fonts shown in a single 1:1 square collage)
+    // 8 Font Packages Data (Add 'image: "filename.png"' when you upload real images)
     const fontPackages = [
       {
         id: "pack-1",
         name: "Calligraphy Pack 01 — Royal Wedding",
         price: "₹499",
         badge: "BESTSELLER",
+        image: "Basic Packege 01.png",
         fontsList: ["GTA-Royal-01", "GTA-Royal-02", "GTA-Royal-03", "GTA-Royal-04", "GTA-Royal-05"],
         samples: [
           "ରହିଚି ରହିବି ତୋରି ପାଇଁ",
@@ -216,6 +217,7 @@
         name: "Calligraphy Pack 02 — Poster & Banner",
         price: "₹499",
         badge: "5 FONTS BUNDLE",
+        image: "",
         fontsList: ["GTA-Poster-01", "GTA-Poster-02", "GTA-Poster-03", "GTA-Poster-04", "GTA-Poster-05"],
         samples: [
           "ଶୁଭ ବିବାହ ଉତ୍ସବ",
@@ -230,6 +232,7 @@
         name: "Calligraphy Pack 03 — Modern Brush",
         price: "₹599",
         badge: "NEW RELEASE",
+        image: "",
         fontsList: ["GTA-Brush-01", "GTA-Brush-02", "GTA-Brush-03", "GTA-Brush-04", "GTA-Brush-05"],
         samples: [
           "ତୁ ମୋ ଜୀବନ ସାଥୀ",
@@ -244,6 +247,7 @@
         name: "Calligraphy Pack 04 — Classic Invitation",
         price: "₹499",
         badge: "5 FONTS BUNDLE",
+        image: "",
         fontsList: ["GTA-Invite-01", "GTA-Invite-02", "GTA-Invite-03", "GTA-Invite-04", "GTA-Invite-05"],
         samples: [
           "ଶୁଭ ପରିଣୟ",
@@ -258,6 +262,7 @@
         name: "Calligraphy Pack 05 — YouTube & Thumbnail",
         price: "₹549",
         badge: "TRENDING",
+        image: "",
         fontsList: ["GTA-Thumb-01", "GTA-Thumb-02", "GTA-Thumb-03", "GTA-Thumb-04", "GTA-Thumb-05"],
         samples: [
           "ନୂଆ ଓଡ଼ିଆ ଗୀତ",
@@ -272,6 +277,7 @@
         name: "Calligraphy Pack 06 — Stylish Headline",
         price: "₹499",
         badge: "5 FONTS BUNDLE",
+        image: "",
         fontsList: ["GTA-Head-01", "GTA-Head-02", "GTA-Head-03", "GTA-Head-04", "GTA-Head-05"],
         samples: [
           "ଉତ୍କଳ ଦିବସ",
@@ -286,6 +292,7 @@
         name: "Calligraphy Pack 07 — Artistic Curve",
         price: "₹599",
         badge: "PREMIUM",
+        image: "",
         fontsList: ["GTA-Curve-01", "GTA-Curve-02", "GTA-Curve-03", "GTA-Curve-04", "GTA-Curve-05"],
         samples: [
           "ମନ ମୟୂରୀ",
@@ -300,6 +307,7 @@
         name: "Calligraphy Pack 08 — Grand DTP Master",
         price: "₹699",
         badge: "PRO PACK",
+        image: "",
         fontsList: ["GTA-Master-01", "GTA-Master-02", "GTA-Master-03", "GTA-Master-04", "GTA-Master-05"],
         samples: [
           "ଶ୍ରୀ ଜଗନ୍ନାଥ",
@@ -339,8 +347,16 @@
       }
     ];
 
-    // Build 1:1 Square Collage HTML (5 samples in 1 square image box)
+    // Build 1:1 Square Collage HTML (Shows uploaded image if available, otherwise fallback demo collage)
     function buildSquareCollageHTML(pkg, isModal = false) {
+      if (pkg.image && pkg.image.trim() !== "") {
+        return `
+          <div class="collage-frame aspect-square w-full rounded-xl overflow-hidden bg-black flex items-center justify-center">
+            <img src="${encodeURI(pkg.image)}" alt="${pkg.name}" class="w-full h-full object-cover" />
+          </div>
+        `;
+      }
+
       const textSize = isModal ? "text-lg sm:text-xl" : "text-sm sm:text-base";
       const headerSize = isModal ? "text-[11px]" : "text-[9px]";
       return `
@@ -351,9 +367,8 @@
             <span class="text-[9px] font-bold px-1.5 py-0.2 bg-amber-500/20 text-amber-300 border border-amber-400/40 rounded">DEMO ONLY</span>
           </div>
 
-          <!-- 5-Font Collage Grid (2 Left + 3 Right layout matching your sample) -->
+          <!-- 5-Font Collage Grid -->
           <div class="grid grid-cols-2 gap-1.5 my-1.5 flex-grow">
-            <!-- Left Column (2 taller boxes) -->
             <div class="flex flex-col gap-1.5">
               <div class="collage-cell flex-1 rounded-lg p-1.5 flex items-center justify-center text-center">
                 <p class="odia-calligraphy ${textSize} font-bold gold-text leading-snug">${pkg.samples[0]}</p>
@@ -363,7 +378,6 @@
               </div>
             </div>
 
-            <!-- Right Column (3 stacked boxes) -->
             <div class="flex flex-col gap-1.5">
               <div class="collage-cell flex-1 rounded-lg p-1 flex items-center justify-center text-center">
                 <p class="odia-calligraphy ${textSize} font-bold gold-text leading-tight">${pkg.samples[1]}</p>
