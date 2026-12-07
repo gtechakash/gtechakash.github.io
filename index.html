@@ -72,7 +72,7 @@
   <!-- Top Navbar -->
   <header class="sticky top-0 z-40 bg-[#07162b]/90 backdrop-blur-md border-b border-blue-800/60 shadow-lg">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <!-- Brand with Your Logo.png -->
+      <!-- Brand with Logo.png -->
       <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('fonts')">
         <img src="Logo.png" alt="G Tech Akash Logo" class="w-11 h-11 rounded-full object-cover border-2 border-sky-400 shadow-md bg-black" />
         <div>
@@ -101,33 +101,43 @@
   <!-- Main Content -->
   <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
 
-    <!-- ==================== FONTS SECTION ==================== -->
-    <section id="section-fonts">
-      <!-- Compact Header & Search Bar -->
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-7 pb-5 border-b border-blue-800/50">
-        <div>
-          <span class="inline-block px-3 py-0.5 rounded-full text-xs font-bold bg-blue-900/80 text-sky-300 border border-sky-500/40 mb-2">
-            TYPE IN AKRUTI 6.0 / 7.0
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Odia Calligraphy Fonts For PC</h2>
-          <p class="text-sm text-blue-200/80 mt-1">Each package includes 5 premium Odia calligraphy fonts. Click any square preview to zoom.</p>
-        </div>
-
-        <!-- Live Search Box -->
-        <div class="w-full md:w-80 relative">
-          <input
-            type="text"
-            id="searchInput"
-            oninput="filterProducts()"
-            placeholder="Search package, style, or price..."
-            class="w-full pl-10 pr-4 py-2.5 bg-[#0c2344]/90 border border-blue-600/60 rounded-xl text-sm text-white placeholder-blue-300/60 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400 shadow-inner"
-          />
-          <svg class="w-4 h-4 text-sky-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
-        </div>
+    <!-- Global Search Bar (Works across both Fonts & Softwares) -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-7 pb-5 border-b border-blue-800/50">
+      <div id="pageHeaderText">
+        <span class="inline-block px-3 py-0.5 rounded-full text-xs font-bold bg-blue-900/80 text-sky-300 border border-sky-500/40 mb-2">
+          TYPE IN AKRUTI 6.0 / 7.0
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Odia Calligraphy Fonts For PC</h2>
+        <p class="text-sm text-blue-200/80 mt-1">Each package includes 5 premium Odia calligraphy fonts. Click any square preview to zoom.</p>
       </div>
 
+      <!-- Working Live Search Box -->
+      <div class="w-full md:w-80 relative flex items-center">
+        <input
+          type="text"
+          id="searchInput"
+          oninput="handleSearch()"
+          onkeyup="handleSearch()"
+          placeholder="Search package, software, or price..."
+          class="w-full pl-10 pr-10 py-2.5 bg-[#0c2344]/90 border border-blue-600/60 rounded-xl text-sm text-white placeholder-blue-300/60 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400 shadow-inner"
+        />
+        <svg class="w-4 h-4 text-sky-400 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <button
+          id="clearSearchBtn"
+          type="button"
+          onclick="resetSearch()"
+          class="hidden absolute right-3 text-blue-300 hover:text-amber-400 text-xs font-bold px-1.5 py-0.5 rounded"
+          title="Clear Search"
+        >
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== FONTS SECTION ==================== -->
+    <section id="section-fonts">
       <!-- ===== 1. BASIC PACKAGES SECTION (4 PACKAGES) ===== -->
       <div id="basicSectionWrapper" class="mb-12">
         <div class="bg-[#0c2344]/85 border-l-4 border-sky-400 rounded-r-2xl p-4 sm:p-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md odia-text">
@@ -169,28 +179,20 @@
           <!-- Premium 4 cards injected by JS -->
         </div>
       </div>
-
-      <!-- Empty Search State -->
-      <div id="noResults" class="hidden text-center py-14 glass-card rounded-2xl mt-4">
-        <p class="text-blue-200 font-medium">No matching font package found.</p>
-        <button onclick="resetSearch()" class="mt-3 text-sm font-semibold text-amber-400 hover:underline">Reset Search</button>
-      </div>
     </section>
 
     <!-- ==================== SOFTWARES SECTION ==================== -->
     <section id="section-softwares" class="hidden">
-      <div class="mb-7 pb-5 border-b border-blue-800/50">
-        <span class="inline-block px-3 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40 mb-2">
-          WINDOWS 32-BIT & 64-BIT SUPPORT
-        </span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Odia Typing & DTP Softwares</h2>
-        <p class="text-sm text-blue-200/80 mt-1">Compatible with Photoshop, CorelDRAW, InDesign, MS Word, and PageMaker.</p>
-      </div>
-
       <div id="softwaresGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
         <!-- Software cards injected dynamically by JS -->
       </div>
     </section>
+
+    <!-- Empty Search State -->
+    <div id="noResults" class="hidden text-center py-14 glass-card rounded-2xl mt-4">
+      <p class="text-blue-200 font-medium">No matching package or software found.</p>
+      <button onclick="resetSearch()" class="mt-3 text-sm font-semibold text-amber-400 hover:underline">Reset Search</button>
+    </div>
 
   </main>
 
@@ -224,21 +226,21 @@
           <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30">
             SOFTWARE DETAILS & LICENSE POLICY
           </span>
-          <h3 id="swModalTitle" class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">Software Name</h3>
+          <h3 id="swModalTitle" class="text-xl sm:text-2xl font-bold text-white mt-1.5">Software Name</h3>
         </div>
         <button onclick="closeSoftwareModal()" class="w-8 h-8 rounded-full bg-blue-900/80 text-white hover:bg-blue-800 flex items-center justify-center font-bold border border-blue-600/50 shrink-0">
           ✕
         </button>
       </div>
 
-      <div id="swModalBody" class="mt-4 space-y-4 text-sm text-blue-100 leading-relaxed">
+      <div id="swModalBody" class="mt-4 space-y-4 text-sm text-blue-100 leading-relaxed font-normal">
         <!-- Dynamic Details -->
       </div>
 
       <div class="mt-6 pt-4 border-t border-blue-800/70 flex flex-col sm:flex-row items-center justify-between gap-3">
         <div>
-          <span class="text-xs text-blue-300 block">ପ୍ରତି PC ପାଇଁ (Lifetime Single PC License)</span>
-          <span id="swModalPrice" class="text-2xl font-extrabold text-amber-400">Rs-999/-</span>
+          <span class="text-xs text-blue-300 font-normal block">ପ୍ରତି PC ପାଇଁ (Lifetime Single PC License)</span>
+          <span id="swModalPrice" class="text-2xl font-bold text-amber-400">Rs-999/-</span>
         </div>
         <div class="flex items-center gap-2.5 w-full sm:w-auto">
           <a href="https://wa.me/916370737638?text=Hello%20G%20Tech%20Akash%2C%20I%20want%20to%20buy%20Odia%20Unicode%20Converter%20(Rs-999)." target="_blank" class="flex-1 sm:flex-initial text-center bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition">
@@ -271,14 +273,15 @@
 
   <script>
     const WHATSAPP_NUMBER = "916370737638";
+    let currentTab = "fonts";
 
-    // 8 Font Packages Data (Exact uploaded filenames matched)
+    // 8 Font Packages Data (All 8 Razorpay Payment Links Verified)
     const fontPackages = [
       // === TOP 4: BASIC PACKAGES (Rs -499) ===
       {
         id: "basic-1",
         category: "basic",
-        name: "Basic Package 01 — Odia Calligraphy",
+        name: "Basic Package 01 — Odia Calligraphy Font",
         price: "₹499",
         badge: "BASIC PACK 01",
         subtitle: "Type In Akruti 6.0 / 7.0",
@@ -295,12 +298,12 @@
       {
         id: "basic-2",
         category: "basic",
-        name: "Basic Package 02 — Odia Calligraphy",
+        name: "Basic Package 02 — Odia Calligraphy Font",
         price: "₹499",
         badge: "BASIC PACK 02",
         subtitle: "Type In Akruti 6.0 / 7.0",
         image: "Basic Package 02.png",
-        paymentLink: "",
+        paymentLink: "https://rzp.io/rzp/SYwZA3S1",
         samples: [
           "ଶୁଭ ବିବାହ ଉତ୍ସବ",
           "ଆମନ୍ତ୍ରଣ ପତ୍ର",
@@ -312,12 +315,12 @@
       {
         id: "basic-3",
         category: "basic",
-        name: "Basic Package 03 — Odia Calligraphy",
+        name: "Basic Package 03 — Odia Calligraphy Font",
         price: "₹499",
         badge: "BASIC PACK 03",
         subtitle: "Type In Akruti 6.0 / 7.0",
         image: "Basic Package 03.jpg",
-        paymentLink: "",
+        paymentLink: "https://rzp.io/rzp/ePu4Cuxx",
         samples: [
           "ତୁ ମୋ ଜୀବନ ସାଥୀ",
           "ହୃଦୟର ସ୍ପନ୍ଦନ",
@@ -329,12 +332,12 @@
       {
         id: "basic-4",
         category: "basic",
-        name: "Basic Package 04 — Odia Calligraphy",
+        name: "Basic Package 04 — Odia Calligraphy Font",
         price: "₹499",
         badge: "BASIC PACK 04",
         subtitle: "Type In Akruti 6.0 / 7.0",
         image: "Basic Package 04.jpg",
-        paymentLink: "",
+        paymentLink: "https://rzp.io/rzp/KqhXCMR",
         samples: [
           "ଶୁଭ ପରିଣୟ",
           "ବଧୂ ବରଣ",
@@ -353,7 +356,7 @@
         badge: "PREMIUM PACK 01",
         subtitle: "Type In Akruti 6.0 / 7.0",
         image: "Premium Packege 01.jpg",
-        paymentLink: "",
+        paymentLink: "https://rzp.io/rzp/apLcm89b",
         samples: [
           "ନୂଆ ଓଡ଼ିଆ ଗୀତ",
           "ସୁପରହିଟ୍ ଭଜନ",
@@ -370,7 +373,7 @@
         badge: "PREMIUM PACK 02",
         subtitle: "Type In Akruti 6.0 / 7.0",
         image: "Premium Packege 02.jpg",
-        paymentLink: "",
+        paymentLink: "https://rzp.io/rzp/r732UUkM",
         samples: [
           "ଉତ୍କଳ ଦିବସ",
           "ରଜ ପର୍ବ ଶୁଭେଚ୍ଛା",
@@ -387,7 +390,7 @@
         badge: "PREMIUM PACK 03",
         subtitle: "Type In Akruti 6.0 / 7.0",
         image: "Premium Packege 03.jpg",
-        paymentLink: "",
+        paymentLink: "https://rzp.io/rzp/bMRT1OwD",
         samples: [
           "ମନ ମୟୂରୀ",
           "ପ୍ରିୟା ମୋର",
@@ -404,7 +407,7 @@
         badge: "PREMIUM PACK 04",
         subtitle: "Type In Akruti 6.0 / 7.0",
         image: "Premium Package 04.jpg",
-        paymentLink: "",
+        paymentLink: "https://rzp.io/rzp/17zOzV8",
         samples: [
           "ଶ୍ରୀ ଜଗନ୍ନାଥ",
           "ମହାପ୍ରଭୁଙ୍କ କୃପା",
@@ -415,7 +418,7 @@
       }
     ];
 
-    // Softwares Data (With your uploaded thumbnail images)
+    // Softwares Data
     const softwaresList = [
       {
         id: "akshar-pro",
@@ -428,11 +431,11 @@
         buttonText: "Contact Us",
         customLink: "",
         comingSoon: false,
-        desc: "Direct Odia typing in Photoshop, CorelDRAW, InDesign, and MS Office with Phonetic & Inscript layouts. Supports Akruti & Unicode.",
-        features: [
-          "Works in 32-bit & 64-bit Apps",
-          "English Phonetic + Inscript",
-          "No Font Bundling Hassle"
+        descHTML: `<span class="font-normal">Direct Odia typing in <strong class="font-bold text-white">Photoshop, CorelDRAW, InDesign, and MS Office</strong> with <strong class="font-bold text-white">Phonetic & Inscript</strong> layouts. Supports Akruti & Unicode.</span>`,
+        featuresHTML: [
+          `<strong class="font-bold text-white">32-bit & 64-bit Support:</strong> <span class="font-normal">Works smoothly in all design apps</span>`,
+          `<strong class="font-bold text-white">Dual Keyboard:</strong> <span class="font-normal">English Phonetic + Inscript layouts</span>`,
+          `<strong class="font-bold text-white">Direct Typing:</strong> <span class="font-normal">No extra font bundling hassle</span>`
         ],
         fullDetailsHTML: ""
       },
@@ -447,58 +450,58 @@
         buttonText: "Download",
         customLink: "https://drive.google.com/file/d/1pN7HQtgWdLK3NoA-CHJZ4A-qeSRY4JBL/view?usp=sharing",
         comingSoon: false,
-        desc: "ଏବେ ଆଉ ଓଡ଼ିଆ ଟେକ୍ସଟ୍ କନଭର୍ଟ କରିବା ପାଇଁ କୌଣସି ଅସୁବିଧା ହେବ ନାହିଁ ! ଏହା ଏକ ସରଳ Windows Desktop Software, ଯାହା ସାହାଯ୍ୟରେ ଆପଣ ଅତି ସହଜରେ Akruti ରୁ Unicode ଏବଂ Unicode ରୁ Akruti କୁ Convert କରିପାରିବେ।",
-        features: [
-          "Akruti ରୁ Unicode: Akruti Font ଟେକ୍ସଟ୍‌କୁ Unicode ରେ Convert କରନ୍ତୁ",
-          "Unicode ରୁ Akruti: Unicode ଟେକ୍ସଟ୍‌କୁ Akruti Font ରେ Convert କରନ୍ତୁ",
-          "ସହଜ Interface: ସରଳ ଏବଂ ଆକର୍ଷଣୀୟ User-Friendly Design",
-          "Light & Dark Mode: ନିଜ ପସନ୍ଦ ଅନୁସାରେ Light କିମ୍ବା Dark Mode ବ୍ୟବହାର କରନ୍ତୁ",
-          "One-Click Conversion: କେବଳ ଗୋଟିଏ କ୍ଲିକ୍‌ରେ ଟେକ୍ସଟ୍ Convert କରନ୍ତୁ",
-          "Copy & Clear: Converted Text କୁ ସହଜରେ Copy ଓ Clear କରନ୍ତୁ"
+        descHTML: `<span class="font-normal text-blue-100">ଏବେ ଆଉ ଓଡ଼ିଆ ଟେକ୍ସଟ୍ କନଭର୍ଟ କରିବା ପାଇଁ କୌଣସି ଅସୁବିଧା ହେବ ନାହିଁ ! ଏହା ଏକ ସରଳ <strong class="font-bold text-white">Windows Desktop Software</strong>, ଯାହା ସାହାଯ୍ୟରେ ଆପଣ ଅତି ସହଜରେ <strong class="font-bold text-amber-300">Akruti ରୁ Unicode</strong> ଏବଂ <strong class="font-bold text-amber-300">Unicode ରୁ Akruti</strong> କୁ Convert କରିପାରିବେ।</span>`,
+        featuresHTML: [
+          `<strong class="font-bold text-white">Akruti ରୁ Unicode:</strong> <span class="font-normal text-blue-100">Akruti Font ଟେକ୍ସଟ୍‌କୁ Unicode ରେ Convert କରନ୍ତୁ</span>`,
+          `<strong class="font-bold text-white">Unicode ରୁ Akruti:</strong> <span class="font-normal text-blue-100">Unicode ଟେକ୍ସଟ୍‌କୁ Akruti Font ରେ Convert କରନ୍ତୁ</span>`,
+          `<strong class="font-bold text-white">ସହଜ Interface:</strong> <span class="font-normal text-blue-100">ସରଳ ଏବଂ ଆକର୍ଷଣୀୟ User-Friendly Design</span>`,
+          `<strong class="font-bold text-white">Light & Dark Mode:</strong> <span class="font-normal text-blue-100">ନିଜ ପସନ୍ଦ ଅନୁସାରେ Light କିମ୍ବା Dark Mode ବ୍ୟବହାର କରନ୍ତୁ</span>`,
+          `<strong class="font-bold text-white">One-Click Conversion:</strong> <span class="font-normal text-blue-100">କେବଳ ଗୋଟିଏ କ୍ଲିକ୍‌ରେ ଟେକ୍ସଟ୍ Convert କରନ୍ତୁ</span>`,
+          `<strong class="font-bold text-white">Copy & Clear:</strong> <span class="font-normal text-blue-100">Converted Text କୁ ସହଜରେ Copy ଓ Clear କରନ୍ତୁ</span>`
         ],
         fullDetailsHTML: `
-          <p class="text-blue-100">
-            ଏବେ ଆଉ ଓଡ଼ିଆ ଟେକ୍ସଟ୍ କନଭର୍ଟ କରିବା ପାଇଁ କୌଣସି ଅସୁବିଧା ହେବ ନାହିଁ ! <strong>Odia Unicode Converter</strong> ହେଉଛି ଏକ ସରଳ ଏବଂ ଉପଯୋଗୀ Windows Desktop Software। ଏହା ସାହାଯ୍ୟରେ ଆପଣ ଅତି ସହଜରେ Akruti ରୁ Unicode ଏବଂ Unicode ରୁ Akruti କୁ Convert କରିପାରିବେ । ଏହାର ଆକର୍ଷଣୀୟ ଏବଂ User-Friendly Interface ଯୋଗୁଁ ସଫ୍ଟୱେର୍‌ଟି ବ୍ୟବହାର କରିବା ମଧ୍ୟ ଅତ୍ୟନ୍ତ ସହଜ।
+          <p class="font-normal text-blue-100 leading-relaxed">
+            ଏବେ ଆଉ ଓଡ଼ିଆ ଟେକ୍ସଟ୍ କନଭର୍ଟ କରିବା ପାଇଁ କୌଣସି ଅସୁବିଧା ହେବ ନାହିଁ ! <strong class="font-bold text-white">Odia Unicode Converter</strong> ହେଉଛି ଏକ ସରଳ ଏବଂ ଉପଯୋଗୀ <strong class="font-bold text-white">Windows Desktop Software</strong>। ଏହା ସାହାଯ୍ୟରେ ଆପଣ ଅତି ସହଜରେ <strong class="font-bold text-amber-300">Akruti ରୁ Unicode</strong> ଏବଂ <strong class="font-bold text-amber-300">Unicode ରୁ Akruti</strong> କୁ Convert କରିପାରିବେ । ଏହାର ଆକର୍ଷଣୀୟ ଏବଂ User-Friendly Interface ଯୋଗୁଁ ସଫ୍ଟୱେର୍‌ଟି ବ୍ୟବହାର କରିବା ମଧ୍ୟ ଅତ୍ୟନ୍ତ ସହଜ।
           </p>
 
           <div class="bg-[#0c2344]/80 border border-blue-700/60 rounded-xl p-4">
-            <h4 class="font-bold text-amber-300 text-base mb-2">✨ ସଫ୍ଟୱେର୍‌ର ମୁଖ୍ୟ ବୈଶିଷ୍ଟ୍ୟ</h4>
-            <ul class="space-y-1.5 text-xs sm:text-sm text-blue-100">
-              <li>✅ <strong>Akruti ରୁ Unicode:</strong> Akruti Font ରେ ଲେଖା ହୋଇଥିବା ଓଡ଼ିଆ ଟେକ୍ସଟ୍‌କୁ Unicode ରେ Convert କରନ୍ତୁ।</li>
-              <li>✅ <strong>Unicode ରୁ Akruti:</strong> Unicode ରେ ଲେଖା ହୋଇଥିବା ଓଡ଼ିଆ ଟେକ୍ସଟ୍‌କୁ Akruti Font ରେ Convert କରନ୍ତୁ।</li>
-              <li>✅ <strong>ସହଜ Interface:</strong> ସରଳ ଏବଂ ଆକର୍ଷଣୀୟ User-Friendly Design।</li>
-              <li>✅ <strong>Light & Dark Mode:</strong> ନିଜ ପସନ୍ଦ ଅନୁସାରେ Light କିମ୍ବା Dark Mode ବ୍ୟବହାର କରନ୍ତୁ।</li>
-              <li>✅ <strong>One-Click Conversion:</strong> କେବଳ ଗୋଟିଏ କ୍ଲିକ୍‌ରେ ଟେକ୍ସଟ୍ Convert କରନ୍ତୁ।</li>
-              <li>✅ <strong>Copy & Clear:</strong> Converted Text କୁ ସହଜରେ Copy କରନ୍ତୁ ଏବଂ ଗୋଟିଏ କ୍ଲିକ୍‌ରେ ଟେକ୍ସଟ୍ Clear କରନ୍ତୁ।</li>
+            <h4 class="font-bold text-amber-300 text-base mb-2.5">✨ ସଫ୍ଟୱେର୍‌ର ମୁଖ୍ୟ ବୈଶିଷ୍ଟ୍ୟ</h4>
+            <ul class="space-y-2 text-xs sm:text-sm text-blue-100 font-normal">
+              <li>✅ <strong class="font-bold text-white">Akruti ରୁ Unicode:</strong> Akruti Font ରେ ଲେଖା ହୋଇଥିବା ଓଡ଼ିଆ ଟେକ୍ସଟ୍‌କୁ Unicode ରେ Convert କରନ୍ତୁ।</li>
+              <li>✅ <strong class="font-bold text-white">Unicode ରୁ Akruti:</strong> Unicode ରେ ଲେଖା ହୋଇଥିବା ଓଡ଼ିଆ ଟେକ୍ସଟ୍‌କୁ Akruti Font ରେ Convert କରନ୍ତୁ।</li>
+              <li>✅ <strong class="font-bold text-white">ସହଜ Interface:</strong> ସରଳ ଏବଂ ଆକର୍ଷଣୀୟ User-Friendly Design।</li>
+              <li>✅ <strong class="font-bold text-white">Light & Dark Mode:</strong> ନିଜ ପସନ୍ଦ ଅନୁସାରେ Light କିମ୍ବା Dark Mode ବ୍ୟବହାର କରନ୍ତୁ।</li>
+              <li>✅ <strong class="font-bold text-white">One-Click Conversion:</strong> କେବଳ ଗୋଟିଏ କ୍ଲିକ୍‌ରେ ଟେକ୍ସଟ୍ Convert କରନ୍ତୁ।</li>
+              <li>✅ <strong class="font-bold text-white">Copy & Clear:</strong> Converted Text କୁ ସହଜରେ Copy କରନ୍ତୁ ଏବଂ ଗୋଟିଏ କ୍ଲିକ୍‌ରେ ଟେକ୍ସଟ୍ Clear କରନ୍ତୁ।</li>
             </ul>
           </div>
 
           <div class="bg-[#0c2344]/80 border border-amber-500/40 rounded-xl p-4">
-            <h4 class="font-bold text-amber-300 text-base mb-1">💰 ସଫ୍ଟୱେର୍‌ର ମୂଲ୍ୟ</h4>
+            <h4 class="font-bold text-amber-300 text-base mb-1.5">💰 ସଫ୍ଟୱେର୍‌ର ମୂଲ୍ୟ</h4>
             <p class="text-sm font-bold text-white">ପ୍ରତି PC ପାଇଁ — ₹999/- ମାତ୍ର (Lifetime Access • Single PC License)</p>
-            <p class="text-xs sm:text-sm text-blue-200 mt-1">
-              ଏହି ମୂଲ୍ୟରେ ଆପଣ ପାଇବେ Lifetime Access (Single PC License)। ଥରେ କିଣିବା ପରେ ଆପଣଙ୍କ License ଅନୁଯାୟୀ ଗୋଟିଏ PC ରେ ଆଜୀବନ ସଫ୍ଟୱେର୍ ବ୍ୟବହାର କରିପାରିବେ।
+            <p class="text-xs sm:text-sm font-normal text-blue-100 mt-1.5 leading-relaxed">
+              ଏହି ମୂଲ୍ୟରେ ଆପଣ ପାଇବେ <strong class="font-bold text-white">Lifetime Access (Single PC License)</strong>। ଥରେ କିଣିବା ପରେ ଆପଣଙ୍କ License ଅନୁଯାୟୀ ଗୋଟିଏ PC ରେ ଆଜୀବନ ସଫ୍ଟୱେର୍ ବ୍ୟବହାର କରିପାରିବେ।
             </p>
           </div>
 
           <div class="bg-[#0c2344]/80 border border-blue-700/60 rounded-xl p-4">
-            <h4 class="font-bold text-sky-300 text-base mb-1">🛠️ Bug Fix & Software Support</h4>
-            <p class="text-xs sm:text-sm text-blue-100">
-              ସଫ୍ଟୱେର୍ ବ୍ୟବହାର ସମୟରେ କୌଣସି Bug, Error କିମ୍ବା Technical Problem ଦେଖାଦେଲେ, ତାହା ଯାଞ୍ଚ କରି ଆବଶ୍ୟକତା ଅନୁଯାୟୀ Fix କରାଯିବ। ଏହା ସହିତ ଆବଶ୍ୟକ Bug Fix ଏବଂ Minor Software Updates ମଧ୍ୟ ପ୍ରଦାନ କରାଯିବ।
+            <h4 class="font-bold text-sky-300 text-base mb-1.5">🛠️ Bug Fix & Software Support</h4>
+            <p class="text-xs sm:text-sm font-normal text-blue-100 leading-relaxed">
+              ସଫ୍ଟୱେର୍ ବ୍ୟବହାର ସମୟରେ କୌଣସି <strong class="font-bold text-white">Bug, Error କିମ୍ବା Technical Problem</strong> ଦେଖାଦେଲେ, ତାହା ଯାଞ୍ଚ କରି ଆବଶ୍ୟକତା ଅନୁଯାୟୀ Fix କରାଯିବ। ଏହା ସହିତ ଆବଶ୍ୟକ Bug Fix ଏବଂ Minor Software Updates ମଧ୍ୟ ପ୍ରଦାନ କରାଯିବ।
             </p>
           </div>
 
           <div class="bg-red-950/30 border border-red-400/30 rounded-xl p-4">
-            <h4 class="font-bold text-amber-300 text-base mb-1.5">⚠️ ନିୟମ ଏବଂ ସର୍ତ୍ତାବଳୀ</h4>
-            <ul class="space-y-1.5 text-xs sm:text-sm text-blue-100">
-              <li><strong>୧. License Policy:</strong> ଗୋଟିଏ License କେବଳ ଜଣେ User ଙ୍କ ଗୋଟିଏ PC ପାଇଁ ବୈଧ ଅଟେ। ଏକାଧିକ PC ରେ ବ୍ୟବହାର ପାଇଁ ଅତିରିକ୍ତ Amount ଲାଗିପାରେ।</li>
-              <li><strong>୨. License Transfer:</strong> ଅନ୍ୟ PC କୁ License ସ୍ଥାନାନ୍ତର କରିବା ପାଇଁ ପୂର୍ବ ଅନୁମତି ଏବଂ Verification ଆବଶ୍ୟକ ଅଟେ।</li>
+            <h4 class="font-bold text-amber-300 text-base mb-2">⚠️ ନିୟମ ଏବଂ ସର୍ତ୍ତାବଳୀ</h4>
+            <ul class="space-y-2 text-xs sm:text-sm text-blue-100 font-normal">
+              <li><strong class="font-bold text-white">୧. License Policy:</strong> ଗୋଟିଏ License କେବଳ ଜଣେ User ଙ୍କ ଗୋଟିଏ PC ପାଇଁ ବୈଧ ଅଟେ। ଏକାଧିକ PC ରେ ବ୍ୟବହାର ପାଇଁ ଅତିରିକ୍ତ Amount ଲାଗିପାରେ।</li>
+              <li><strong class="font-bold text-white">୨. License Transfer:</strong> ଅନ୍ୟ PC କୁ License ସ୍ଥାନାନ୍ତର କରିବା ପାଇଁ ପୂର୍ବ ଅନୁମତି ଏବଂ Verification ଆବଶ୍ୟକ ଅଟେ।</li>
             </ul>
           </div>
 
-          <div class="text-center bg-blue-950/60 border border-sky-500/30 rounded-xl p-3">
-            <p class="text-xs sm:text-sm font-semibold text-white">📞 କିଣିବା ପାଇଁ ଯୋଗାଯୋଗ କରନ୍ତୁ — WhatsApp & Call: <span class="text-amber-400">6370737638</span></p>
-            <p class="text-xs text-sky-300 mt-0.5">ଆଜି ହିଁ Odia Unicode Converter କିଣନ୍ତୁ ଏବଂ ଓଡ଼ିଆ ଟେକ୍ସଟ୍ କନଭର୍ସନ୍ କାମକୁ ଆହୁରି ସହଜ କରନ୍ତୁ!</p>
+          <div class="text-center bg-blue-950/60 border border-sky-500/30 rounded-xl p-3.5">
+            <p class="text-xs sm:text-sm font-bold text-white">📞 କିଣିବା ପାଇଁ ଯୋଗାଯୋଗ କରନ୍ତୁ — WhatsApp & Call: <span class="text-amber-400">6370737638</span></p>
+            <p class="text-xs font-normal text-sky-200 mt-1">ଆଜି ହିଁ Odia Unicode Converter କିଣନ୍ତୁ ଏବଂ ଓଡ଼ିଆ ଟେକ୍ସଟ୍ କନଭର୍ସନ୍ କାମକୁ ଆହୁରି ସହଜ କରନ୍ତୁ!</p>
           </div>
         `
       },
@@ -513,11 +516,11 @@
         buttonText: "Coming Soon",
         customLink: "",
         comingSoon: true,
-        desc: "Complete Odia keyboard manager for fast DTP operators, printing presses, and wedding card designers.",
-        features: [
-          "Lightweight Background App",
-          "Custom Shortcut Keys",
-          "Windows 10 & 11 Ready"
+        descHTML: `<span class="font-normal">Complete Odia keyboard manager for fast <strong class="font-bold text-white">DTP operators, printing presses, and wedding card designers</strong>.</span>`,
+        featuresHTML: [
+          `<strong class="font-bold text-white">Fast Engine:</strong> <span class="font-normal">Lightweight background app</span>`,
+          `<strong class="font-bold text-white">Shortcuts:</strong> <span class="font-normal">Custom shortcut keys</span>`,
+          `<strong class="font-bold text-white">OS Support:</strong> <span class="font-normal">Windows 10 & 11 ready</span>`
         ],
         fullDetailsHTML: ""
       }
@@ -546,13 +549,10 @@
       const headerSize = isModal ? "text-[11px]" : "text-[9px]";
       return `
         <div class="collage-frame aspect-square w-full rounded-xl p-2 flex flex-col justify-between select-none relative overflow-hidden">
-          <!-- Top Brand Bar -->
           <div class="flex items-center justify-between px-1.5 pb-1 border-b border-amber-500/30">
             <span class="gold-label ${headerSize} font-bold tracking-widest text-amber-300">G TECH AKASH</span>
             <span class="text-[9px] font-bold px-1.5 py-0.2 bg-amber-500/20 text-amber-300 border border-amber-400/40 rounded">DEMO ONLY</span>
           </div>
-
-          <!-- 5-Font Collage Grid -->
           <div class="grid grid-cols-2 gap-1.5 my-1.5 flex-grow">
             <div class="flex flex-col gap-1.5">
               <div class="collage-cell flex-1 rounded-lg p-1.5 flex items-center justify-center text-center">
@@ -562,7 +562,6 @@
                 <p class="odia-calligraphy ${textSize} font-bold gold-text leading-snug">${pkg.samples[2]}</p>
               </div>
             </div>
-
             <div class="flex flex-col gap-1.5">
               <div class="collage-cell flex-1 rounded-lg p-1 flex items-center justify-center text-center">
                 <p class="odia-calligraphy ${textSize} font-bold gold-text leading-tight">${pkg.samples[1]}</p>
@@ -575,8 +574,6 @@
               </div>
             </div>
           </div>
-
-          <!-- Bottom Akruti Label -->
           <div class="text-center pt-1 border-t border-amber-500/30">
             <span class="text-[10px] font-semibold tracking-wider text-amber-200/90">Type In Akruti 6.0 / 7.0 • 5 Fonts Inside</span>
           </div>
@@ -631,25 +628,15 @@
       `;
     }
 
-    // Render Font Packages (Separated into Basic & Premium Sections)
+    // Render Font Packages
     function renderPackages(list) {
       const basicWrapper = document.getElementById("basicSectionWrapper");
       const premiumWrapper = document.getElementById("premiumSectionWrapper");
       const basicGrid = document.getElementById("basicPackagesGrid");
       const premiumGrid = document.getElementById("premiumPackagesGrid");
-      const noResults = document.getElementById("noResults");
 
       const basicList = list.filter(p => p.category === "basic");
       const premiumList = list.filter(p => p.category === "premium");
-
-      if (list.length === 0) {
-        basicWrapper.classList.add("hidden");
-        premiumWrapper.classList.add("hidden");
-        noResults.classList.remove("hidden");
-        return;
-      }
-
-      noResults.classList.add("hidden");
 
       if (basicList.length > 0) {
         basicWrapper.classList.remove("hidden");
@@ -664,12 +651,14 @@
       } else {
         premiumWrapper.classList.add("hidden");
       }
+
+      return list.length;
     }
 
     // Render Softwares
-    function renderSoftwares() {
+    function renderSoftwares(list = softwaresList) {
       const grid = document.getElementById("softwaresGrid");
-      grid.innerHTML = softwaresList.map(sw => {
+      grid.innerHTML = list.map(sw => {
         const waMsg = encodeURIComponent(`Hello G Tech Akash, I want to enquire about *${sw.name}* (${sw.price}).`);
         const actionUrl = (sw.customLink && sw.customLink.trim() !== "")
           ? sw.customLink.trim()
@@ -705,12 +694,12 @@
                 </span>
                 <span class="text-xs font-semibold text-blue-300">${sw.version}</span>
               </div>
-              <h3 class="text-xl font-extrabold text-white">${sw.name}</h3>
-              <p class="text-xs sm:text-sm text-blue-100/85 mt-2 leading-relaxed">${sw.desc}</p>
+              <h3 class="text-xl font-bold text-white">${sw.name}</h3>
+              <p class="text-xs sm:text-sm text-blue-100/90 mt-2 leading-relaxed font-normal">${sw.descHTML}</p>
 
-              <ul class="mt-4 space-y-1.5">
-                ${sw.features.map(f => `
-                  <li class="text-xs font-medium text-blue-200 flex items-start gap-2">
+              <ul class="mt-4 space-y-2">
+                ${sw.featuresHTML.map(f => `
+                  <li class="text-xs text-blue-200 flex items-start gap-2 leading-relaxed">
                     <span class="text-amber-400 font-bold mt-0.5">✓</span>
                     <span>${f}</span>
                   </li>
@@ -722,14 +711,133 @@
 
             <div class="mt-5 pt-4 border-t border-blue-800/60 flex items-center justify-between gap-3">
               <div>
-                <span class="text-[11px] text-blue-300/70 block leading-none">${sw.priceLabel}</span>
-                <span class="text-xl font-extrabold ${sw.comingSoon ? 'text-amber-300' : 'text-white'}">${sw.price}</span>
+                <span class="text-[11px] text-blue-300/70 font-normal block leading-none">${sw.priceLabel}</span>
+                <span class="text-xl font-bold ${sw.comingSoon ? 'text-amber-300' : 'text-white'}">${sw.price}</span>
               </div>
               ${actionBtn}
             </div>
           </div>
         `;
       }).join("");
+
+      return list.length;
+    }
+
+    // Unified Live Search Handler (Works on Fonts & Softwares)
+    function handleSearch() {
+      const input = document.getElementById("searchInput");
+      const clearBtn = document.getElementById("clearSearchBtn");
+      const noResults = document.getElementById("noResults");
+      const fontsSec = document.getElementById("section-fonts");
+      const softSec = document.getElementById("section-softwares");
+
+      const query = input.value.toLowerCase().trim();
+
+      if (query.length > 0) {
+        clearBtn.classList.remove("hidden");
+      } else {
+        clearBtn.classList.add("hidden");
+      }
+
+      const filteredFonts = fontPackages.filter(pkg =>
+        pkg.name.toLowerCase().includes(query) ||
+        pkg.price.toLowerCase().includes(query) ||
+        pkg.badge.toLowerCase().includes(query) ||
+        pkg.subtitle.toLowerCase().includes(query) ||
+        pkg.category.toLowerCase().includes(query) ||
+        pkg.samples.some(s => s.includes(query))
+      );
+
+      const filteredSoftwares = softwaresList.filter(sw =>
+        sw.name.toLowerCase().includes(query) ||
+        sw.price.toLowerCase().includes(query) ||
+        sw.tag.toLowerCase().includes(query) ||
+        sw.version.toLowerCase().includes(query) ||
+        sw.descHTML.toLowerCase().includes(query)
+      );
+
+      renderPackages(filteredFonts);
+      renderSoftwares(filteredSoftwares);
+
+      if (query === "") {
+        noResults.classList.add("hidden");
+        if (currentTab === "fonts") {
+          fontsSec.classList.remove("hidden");
+          softSec.classList.add("hidden");
+        } else {
+          fontsSec.classList.add("hidden");
+          softSec.classList.remove("hidden");
+        }
+        return;
+      }
+
+      if (filteredFonts.length === 0 && filteredSoftwares.length === 0) {
+        fontsSec.classList.add("hidden");
+        softSec.classList.add("hidden");
+        noResults.classList.remove("hidden");
+      } else {
+        noResults.classList.add("hidden");
+        if (filteredFonts.length > 0) {
+          fontsSec.classList.remove("hidden");
+        } else {
+          fontsSec.classList.add("hidden");
+        }
+        if (filteredSoftwares.length > 0) {
+          softSec.classList.remove("hidden");
+        } else {
+          softSec.classList.add("hidden");
+        }
+      }
+    }
+
+    function resetSearch() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("clearSearchBtn").classList.add("hidden");
+      handleSearch();
+    }
+
+    // Tab Switcher
+    function switchTab(tab) {
+      currentTab = tab;
+      document.getElementById("searchInput").value = "";
+      document.getElementById("clearSearchBtn").classList.add("hidden");
+      document.getElementById("noResults").classList.add("hidden");
+
+      renderPackages(fontPackages);
+      renderSoftwares(softwaresList);
+
+      const fontsSec = document.getElementById("section-fonts");
+      const softSec = document.getElementById("section-softwares");
+      const tabFonts = document.getElementById("tab-fonts");
+      const tabSoft = document.getElementById("tab-softwares");
+      const headerText = document.getElementById("pageHeaderText");
+
+      if (tab === "fonts") {
+        fontsSec.classList.remove("hidden");
+        softSec.classList.add("hidden");
+        tabFonts.className = "px-4 py-1.5 rounded-lg text-sm font-semibold transition-all bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 shadow-sm";
+        tabSoft.className = "px-4 py-1.5 rounded-lg text-sm font-semibold transition-all text-blue-200 hover:text-white";
+        headerText.innerHTML = `
+          <span class="inline-block px-3 py-0.5 rounded-full text-xs font-bold bg-blue-900/80 text-sky-300 border border-sky-500/40 mb-2">
+            TYPE IN AKRUTI 6.0 / 7.0
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Odia Calligraphy Fonts For PC</h2>
+          <p class="text-sm text-blue-200/80 mt-1">Each package includes 5 premium Odia calligraphy fonts. Click any square preview to zoom.</p>
+        `;
+      } else {
+        fontsSec.classList.add("hidden");
+        softSec.classList.remove("hidden");
+        tabSoft.className = "px-4 py-1.5 rounded-lg text-sm font-semibold transition-all bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 shadow-sm";
+        tabFonts.className = "px-4 py-1.5 rounded-lg text-sm font-semibold transition-all text-blue-200 hover:text-white";
+        headerText.innerHTML = `
+          <span class="inline-block px-3 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40 mb-2">
+            WINDOWS 32-BIT & 64-BIT SUPPORT
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Odia Typing & DTP Softwares</h2>
+          <p class="text-sm text-blue-200/80 mt-1">Compatible with Photoshop, CorelDRAW, InDesign, MS Word, and PageMaker.</p>
+        `;
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     // Software Modal Controls
@@ -749,46 +857,6 @@
 
     function closeSoftwareModal() {
       document.getElementById("softwareModal").classList.add("hidden");
-    }
-
-    // Search Filter
-    function filterProducts() {
-      const query = document.getElementById("searchInput").value.toLowerCase().trim();
-      const filtered = fontPackages.filter(pkg =>
-        pkg.name.toLowerCase().includes(query) ||
-        pkg.price.toLowerCase().includes(query) ||
-        pkg.badge.toLowerCase().includes(query) ||
-        pkg.subtitle.toLowerCase().includes(query) ||
-        pkg.category.toLowerCase().includes(query) ||
-        pkg.samples.some(s => s.includes(query))
-      );
-      renderPackages(filtered);
-    }
-
-    function resetSearch() {
-      document.getElementById("searchInput").value = "";
-      renderPackages(fontPackages);
-    }
-
-    // Tab Switcher
-    function switchTab(tab) {
-      const fontsSec = document.getElementById("section-fonts");
-      const softSec = document.getElementById("section-softwares");
-      const tabFonts = document.getElementById("tab-fonts");
-      const tabSoft = document.getElementById("tab-softwares");
-
-      if (tab === "fonts") {
-        fontsSec.classList.remove("hidden");
-        softSec.classList.add("hidden");
-        tabFonts.className = "px-4 py-1.5 rounded-lg text-sm font-semibold transition-all bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 shadow-sm";
-        tabSoft.className = "px-4 py-1.5 rounded-lg text-sm font-semibold transition-all text-blue-200 hover:text-white";
-      } else {
-        fontsSec.classList.add("hidden");
-        softSec.classList.remove("hidden");
-        tabSoft.className = "px-4 py-1.5 rounded-lg text-sm font-semibold transition-all bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 shadow-sm";
-        tabFonts.className = "px-4 py-1.5 rounded-lg text-sm font-semibold transition-all text-blue-200 hover:text-white";
-      }
-      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     // Zoom Modal Controls
@@ -812,7 +880,7 @@
 
     // Initial Render
     renderPackages(fontPackages);
-    renderSoftwares();
+    renderSoftwares(softwaresList);
   </script>
 </body>
 </html>
