@@ -3,17 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>G Tech Akash | Odia Calligraphy Font Packages & DTP Softwares</title>
-  <meta name="description" content="Official store of G Tech Akash. Buy 5-Font Odia Calligraphy Packages (Type In Akruti 6.0/7.0) and Odia DTP softwares." />
+  <title>G Tech Akash | Odia Calligraphy Fonts & Software Store</title>
+  <meta name="description" content="Official store of G Tech Akash. Buy Odia Calligraphy Font Packages (Type In Akruti 6.0/7.0) and Odia DTP softwares like Akshar Pro IME and Odia Unicode Converter." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@500;600;700;800&family=Cinzel:wght@600;700&family=Noto+Sans+Odia:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@500;600;700;800&family=Cinzel:wght@600;700&family=Noto+Sans+Odia:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Odia', sans-serif;
       background: radial-gradient(circle at top center, #0f294a 0%, #071324 55%, #040b16 100%);
       color: #f8fafc;
+    }
+    .odia-text {
+      font-family: 'Noto Sans Odia', 'Baloo Bhaina 2', sans-serif;
     }
     .odia-calligraphy {
       font-family: 'Baloo Bhaina 2', 'Noto Sans Odia', sans-serif;
@@ -69,7 +72,7 @@
   <!-- Top Navbar -->
   <header class="sticky top-0 z-40 bg-[#07162b]/90 backdrop-blur-md border-b border-blue-800/60 shadow-lg">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <!-- Brand with Your Uploaded Logo.png -->
+      <!-- Brand with Your Logo.png -->
       <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('fonts')">
         <img src="Logo.png" alt="G Tech Akash Logo" class="w-11 h-11 rounded-full object-cover border-2 border-sky-400 shadow-md bg-black" />
         <div>
@@ -125,9 +128,46 @@
         </div>
       </div>
 
-      <!-- 8 Font Packages Grid -->
-      <div id="packagesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <!-- Cards injected dynamically by JS -->
+      <!-- ===== 1. BASIC PACKAGES SECTION (4 PACKAGES) ===== -->
+      <div id="basicSectionWrapper" class="mb-12">
+        <div class="bg-[#0c2344]/85 border-l-4 border-sky-400 rounded-r-2xl p-4 sm:p-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md odia-text">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-sky-300 block mb-0.5">BASIC SERIES • 5 FONTS EACH</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white leading-snug">
+              Basic Package — ଏହା କେବଳ ବିବାହ କାର୍ଡ ଓ Flex ବ୍ୟାନର ଡିଜାଇନ ପାଇଁ
+            </h3>
+          </div>
+          <div class="shrink-0">
+            <span class="inline-block px-4 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-200 font-extrabold text-sm sm:text-base">
+              Basic Package Rs -499
+            </span>
+          </div>
+        </div>
+
+        <div id="basicPackagesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Basic 4 cards injected by JS -->
+        </div>
+      </div>
+
+      <!-- ===== 2. PREMIUM PACKAGES SECTION (4 PACKAGES) ===== -->
+      <div id="premiumSectionWrapper">
+        <div class="bg-[#0c2344]/85 border-l-4 border-amber-400 rounded-r-2xl p-4 sm:p-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md odia-text">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400 block mb-0.5">PREMIUM SERIES • 5 FONTS EACH</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white leading-snug">
+              Premium Package — ଏହା ଫିଲ୍ମ ପୋସ୍ଟର ଓ YouTube Thumbnail ପାଇଁ
+            </h3>
+          </div>
+          <div class="shrink-0">
+            <span class="inline-block px-4 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 font-extrabold text-sm sm:text-base">
+              Premium Package Rs -999
+            </span>
+          </div>
+        </div>
+
+        <div id="premiumPackagesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Premium 4 cards injected by JS -->
+        </div>
       </div>
 
       <!-- Empty Search State -->
@@ -147,7 +187,7 @@
         <p class="text-sm text-blue-200/80 mt-1">Compatible with Photoshop, CorelDRAW, InDesign, MS Word, and PageMaker.</p>
       </div>
 
-      <div id="softwaresGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div id="softwaresGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
         <!-- Software cards injected dynamically by JS -->
       </div>
     </section>
@@ -176,6 +216,42 @@
     </div>
   </div>
 
+  <!-- Software Full Details Modal -->
+  <div id="softwareModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeSoftwareModal()">
+    <div class="relative max-w-2xl w-full max-h-[90vh] overflow-y-auto bg-[#08172e] border-2 border-sky-400/70 rounded-2xl p-5 sm:p-6 shadow-2xl odia-text" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-blue-800/70">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30">
+            SOFTWARE DETAILS & LICENSE POLICY
+          </span>
+          <h3 id="swModalTitle" class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">Software Name</h3>
+        </div>
+        <button onclick="closeSoftwareModal()" class="w-8 h-8 rounded-full bg-blue-900/80 text-white hover:bg-blue-800 flex items-center justify-center font-bold border border-blue-600/50 shrink-0">
+          ✕
+        </button>
+      </div>
+
+      <div id="swModalBody" class="mt-4 space-y-4 text-sm text-blue-100 leading-relaxed">
+        <!-- Dynamic Details -->
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-blue-800/70 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div>
+          <span class="text-xs text-blue-300 block">ପ୍ରତି PC ପାଇଁ (Lifetime Single PC License)</span>
+          <span id="swModalPrice" class="text-2xl font-extrabold text-amber-400">Rs-999/-</span>
+        </div>
+        <div class="flex items-center gap-2.5 w-full sm:w-auto">
+          <a href="https://wa.me/916370737638?text=Hello%20G%20Tech%20Akash%2C%20I%20want%20to%20buy%20Odia%20Unicode%20Converter%20(Rs-999)." target="_blank" class="flex-1 sm:flex-initial text-center bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition">
+            WhatsApp: 6370737638
+          </a>
+          <a id="swModalActionBtn" href="#" target="_blank" class="flex-1 sm:flex-initial text-center bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-bold text-sm px-5 py-2.5 rounded-xl transition shadow-md">
+            Download
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Footer -->
   <footer class="bg-[#040c18] text-blue-200/80 border-t border-blue-900/60 mt-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -196,10 +272,13 @@
   <script>
     const WHATSAPP_NUMBER = "916370737638";
 
-    // 8 Font Packages Data (First 4 are Basic Packages)
+    // 8 Font Packages Data
+    // category: "basic" (Top 4 - Rs 499) | category: "premium" (Bottom 4 - Rs 999)
     const fontPackages = [
+      // === TOP 4: BASIC PACKAGES (Rs -499) ===
       {
-        id: "pack-1",
+        id: "basic-1",
+        category: "basic",
         name: "Basic Package 01 — Odia Calligraphy",
         price: "₹499",
         badge: "BASIC PACK 01",
@@ -215,7 +294,8 @@
         ]
       },
       {
-        id: "pack-2",
+        id: "basic-2",
+        category: "basic",
         name: "Basic Package 02 — Odia Calligraphy",
         price: "₹499",
         badge: "BASIC PACK 02",
@@ -231,9 +311,10 @@
         ]
       },
       {
-        id: "pack-3",
+        id: "basic-3",
+        category: "basic",
         name: "Basic Package 03 — Odia Calligraphy",
-        price: "₹599",
+        price: "₹499",
         badge: "BASIC PACK 03",
         subtitle: "Type In Akruti 6.0 / 7.0",
         image: "",
@@ -247,7 +328,8 @@
         ]
       },
       {
-        id: "pack-4",
+        id: "basic-4",
+        category: "basic",
         name: "Basic Package 04 — Odia Calligraphy",
         price: "₹499",
         badge: "BASIC PACK 04",
@@ -262,11 +344,14 @@
           "ସ୍ନେହର ବନ୍ଧନ"
         ]
       },
+
+      // === BOTTOM 4: PREMIUM PACKAGES (Rs -999) ===
       {
-        id: "pack-5",
-        name: "Calligraphy Pack 05 — YouTube & Thumbnail",
-        price: "₹549",
-        badge: "TRENDING",
+        id: "premium-1",
+        category: "premium",
+        name: "Premium Package 01 — Poster & Thumbnail",
+        price: "₹999",
+        badge: "PREMIUM PACK 01",
         subtitle: "Type In Akruti 6.0 / 7.0",
         image: "",
         paymentLink: "",
@@ -279,10 +364,11 @@
         ]
       },
       {
-        id: "pack-6",
-        name: "Calligraphy Pack 06 — Stylish Headline",
-        price: "₹499",
-        badge: "5 FONTS BUNDLE",
+        id: "premium-2",
+        category: "premium",
+        name: "Premium Package 02 — Poster & Thumbnail",
+        price: "₹999",
+        badge: "PREMIUM PACK 02",
         subtitle: "Type In Akruti 6.0 / 7.0",
         image: "",
         paymentLink: "",
@@ -295,10 +381,11 @@
         ]
       },
       {
-        id: "pack-7",
-        name: "Calligraphy Pack 07 — Artistic Curve",
-        price: "₹599",
-        badge: "PREMIUM",
+        id: "premium-3",
+        category: "premium",
+        name: "Premium Package 03 — Poster & Thumbnail",
+        price: "₹999",
+        badge: "PREMIUM PACK 03",
         subtitle: "Type In Akruti 6.0 / 7.0",
         image: "",
         paymentLink: "",
@@ -311,10 +398,11 @@
         ]
       },
       {
-        id: "pack-8",
-        name: "Calligraphy Pack 08 — Grand DTP Master",
-        price: "₹699",
-        badge: "PRO PACK",
+        id: "premium-4",
+        category: "premium",
+        name: "Premium Package 04 — Poster & Thumbnail",
+        price: "₹999",
+        badge: "PREMIUM PACK 04",
         subtitle: "Type In Akruti 6.0 / 7.0",
         image: "",
         paymentLink: "",
@@ -331,31 +419,105 @@
     // Softwares Data
     const softwaresList = [
       {
+        id: "akshar-pro",
         name: "Akshar Pro IME",
         version: "v2.5 (32-bit & 64-bit)",
-        price: "₹999",
+        priceLabel: "Price",
+        price: "Rs-3499/- Only",
         tag: "MOST POPULAR",
-        paymentLink: "",
+        buttonText: "Contact Us",
+        customLink: "",
+        comingSoon: false,
         desc: "Direct Odia typing in Photoshop, CorelDRAW, InDesign, and MS Office with Phonetic & Inscript layouts. Supports Akruti & Unicode.",
-        features: ["Works in 32-bit & 64-bit Apps", "English Phonetic + Inscript", "No Font Bundling Hassle"]
+        features: [
+          "Works in 32-bit & 64-bit Apps",
+          "English Phonetic + Inscript",
+          "No Font Bundling Hassle"
+        ],
+        fullDetailsHTML: ""
       },
       {
-        name: "Odia Converter Pro",
-        version: "v4.0 Desktop Edition",
-        price: "₹499",
-        tag: "UTILITY",
-        paymentLink: "",
-        desc: "Instant one-click conversion between Akruti, Shree-Lipi, Sreelipi, and Unicode Odia text without matra errors.",
-        features: ["Bulk Paragraph Conversion", "Zero Matra Breakage", "Offline Fast Engine"]
+        id: "odia-converter",
+        name: "Odia Unicode Converter",
+        version: "Windows Desktop Software",
+        priceLabel: "ପ୍ରତି PC ପାଇଁ",
+        price: "Rs-999/-",
+        tag: "LIFETIME LICENSE",
+        buttonText: "Download",
+        customLink: "https://drive.google.com/file/d/1pN7HQtgWdLK3NoA-CHJZ4A-qeSRY4JBL/view?usp=sharing",
+        comingSoon: false,
+        desc: "ଏବେ ଆଉ ଓଡ଼ିଆ ଟେକ୍ସଟ୍ କନଭର୍ଟ କରିବା ପାଇଁ କୌଣସି ଅସୁବିଧା ହେବ ନାହିଁ ! ଏହା ଏକ ସରଳ Windows Desktop Software, ଯାହା ସାହାଯ୍ୟରେ ଆପଣ ଅତି ସହଜରେ Akruti ରୁ Unicode ଏବଂ Unicode ରୁ Akruti କୁ Convert କରିପାରିବେ।",
+        features: [
+          "Akruti ରୁ Unicode: Akruti Font ଟେକ୍ସଟ୍‌କୁ Unicode ରେ Convert କରନ୍ତୁ",
+          "Unicode ରୁ Akruti: Unicode ଟେକ୍ସଟ୍‌କୁ Akruti Font ରେ Convert କରନ୍ତୁ",
+          "ସହଜ Interface: ସରଳ ଏବଂ ଆକର୍ଷଣୀୟ User-Friendly Design",
+          "Light & Dark Mode: ନିଜ ପସନ୍ଦ ଅନୁସାରେ Light କିମ୍ବା Dark Mode ବ୍ୟବହାର କରନ୍ତୁ",
+          "One-Click Conversion: କେବଳ ଗୋଟିଏ କ୍ଲିକ୍‌ରେ ଟେକ୍ସଟ୍ Convert କରନ୍ତୁ",
+          "Copy & Clear: Converted Text କୁ ସହଜରେ Copy ଓ Clear କରନ୍ତୁ"
+        ],
+        fullDetailsHTML: `
+          <p class="text-blue-100">
+            ଏବେ ଆଉ ଓଡ଼ିଆ ଟେକ୍ସଟ୍ କନଭର୍ଟ କରିବା ପାଇଁ କୌଣସି ଅସୁବିଧା ହେବ ନାହିଁ ! <strong>Odia Unicode Converter</strong> ହେଉଛି ଏକ ସରଳ ଏବଂ ଉପଯୋଗୀ Windows Desktop Software। ଏହା ସାହାଯ୍ୟରେ ଆପଣ ଅତି ସହଜରେ Akruti ରୁ Unicode ଏବଂ Unicode ରୁ Akruti କୁ Convert କରିପାରିବେ । ଏହାର ଆକର୍ଷଣୀୟ ଏବଂ User-Friendly Interface ଯୋଗୁଁ ସଫ୍ଟୱେର୍‌ଟି ବ୍ୟବହାର କରିବା ମଧ୍ୟ ଅତ୍ୟନ୍ତ ସହଜ।
+          </p>
+
+          <div class="bg-[#0c2344]/80 border border-blue-700/60 rounded-xl p-4">
+            <h4 class="font-bold text-amber-300 text-base mb-2">✨ ସଫ୍ଟୱେର୍‌ର ମୁଖ୍ୟ ବୈଶିଷ୍ଟ୍ୟ</h4>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-blue-100">
+              <li>✅ <strong>Akruti ରୁ Unicode:</strong> Akruti Font ରେ ଲେଖା ହୋଇଥିବା ଓଡ଼ିଆ ଟେକ୍ସଟ୍‌କୁ Unicode ରେ Convert କରନ୍ତୁ।</li>
+              <li>✅ <strong>Unicode ରୁ Akruti:</strong> Unicode ରେ ଲେଖା ହୋଇଥିବା ଓଡ଼ିଆ ଟେକ୍ସଟ୍‌କୁ Akruti Font ରେ Convert କରନ୍ତୁ।</li>
+              <li>✅ <strong>ସହଜ Interface:</strong> ସରଳ ଏବଂ ଆକର୍ଷଣୀୟ User-Friendly Design।</li>
+              <li>✅ <strong>Light & Dark Mode:</strong> ନିଜ ପସନ୍ଦ ଅନୁସାରେ Light କିମ୍ବା Dark Mode ବ୍ୟବହାର କରନ୍ତୁ।</li>
+              <li>✅ <strong>One-Click Conversion:</strong> କେବଳ ଗୋଟିଏ କ୍ଲିକ୍‌ରେ ଟେକ୍ସଟ୍ Convert କରନ୍ତୁ।</li>
+              <li>✅ <strong>Copy & Clear:</strong> Converted Text କୁ ସହଜରେ Copy କରନ୍ତୁ ଏବଂ ଗୋଟିଏ କ୍ଲିକ୍‌ରେ ଟେକ୍ସଟ୍ Clear କରନ୍ତୁ।</li>
+            </ul>
+          </div>
+
+          <div class="bg-[#0c2344]/80 border border-amber-500/40 rounded-xl p-4">
+            <h4 class="font-bold text-amber-300 text-base mb-1">💰 ସଫ୍ଟୱେର୍‌ର ମୂଲ୍ୟ</h4>
+            <p class="text-sm font-bold text-white">ପ୍ରତି PC ପାଇଁ — ₹999/- ମାତ୍ର (Lifetime Access • Single PC License)</p>
+            <p class="text-xs sm:text-sm text-blue-200 mt-1">
+              ଏହି ମୂଲ୍ୟରେ ଆପଣ ପାଇବେ Lifetime Access (Single PC License)। ଥରେ କିଣିବା ପରେ ଆପଣଙ୍କ License ଅନୁଯାୟୀ ଗୋଟିଏ PC ରେ ଆଜୀବନ ସଫ୍ଟୱେର୍ ବ୍ୟବହାର କରିପାରିବେ।
+            </p>
+          </div>
+
+          <div class="bg-[#0c2344]/80 border border-blue-700/60 rounded-xl p-4">
+            <h4 class="font-bold text-sky-300 text-base mb-1">🛠️ Bug Fix & Software Support</h4>
+            <p class="text-xs sm:text-sm text-blue-100">
+              ସଫ୍ଟୱେର୍ ବ୍ୟବହାର ସମୟରେ କୌଣସି Bug, Error କିମ୍ବା Technical Problem ଦେଖାଦେଲେ, ତାହା ଯାଞ୍ଚ କରି ଆବଶ୍ୟକତା ଅନୁଯାୟୀ Fix କରାଯିବ। ଏହା ସହିତ ଆବଶ୍ୟକ Bug Fix ଏବଂ Minor Software Updates ମଧ୍ୟ ପ୍ରଦାନ କରାଯିବ।
+            </p>
+          </div>
+
+          <div class="bg-red-950/30 border border-red-400/30 rounded-xl p-4">
+            <h4 class="font-bold text-amber-300 text-base mb-1.5">⚠️ ନିୟମ ଏବଂ ସର୍ତ୍ତାବଳୀ</h4>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-blue-100">
+              <li><strong>୧. License Policy:</strong> ଗୋଟିଏ License କେବଳ ଜଣେ User ଙ୍କ ଗୋଟିଏ PC ପାଇଁ ବୈଧ ଅଟେ। ଏକାଧିକ PC ରେ ବ୍ୟବହାର ପାଇଁ ଅତିରିକ୍ତ Amount ଲାଗିପାରେ।</li>
+              <li><strong>୨. License Transfer:</strong> ଅନ୍ୟ PC କୁ License ସ୍ଥାନାନ୍ତର କରିବା ପାଇଁ ପୂର୍ବ ଅନୁମତି ଏବଂ Verification ଆବଶ୍ୟକ ଅଟେ।</li>
+            </ul>
+          </div>
+
+          <div class="text-center bg-blue-950/60 border border-sky-500/30 rounded-xl p-3">
+            <p class="text-xs sm:text-sm font-semibold text-white">📞 କିଣିବା ପାଇଁ ଯୋଗାଯୋଗ କରନ୍ତୁ — WhatsApp & Call: <span class="text-amber-400">6370737638</span></p>
+            <p class="text-xs text-sky-300 mt-0.5">ଆଜି ହିଁ Odia Unicode Converter କିଣନ୍ତୁ ଏବଂ ଓଡ଼ିଆ ଟେକ୍ସଟ୍ କନଭର୍ସନ୍ କାମକୁ ଆହୁରି ସହଜ କରନ୍ତୁ!</p>
+          </div>
+        `
       },
       {
+        id: "lekha-odia",
         name: "Lekha Odia Typing Suite",
-        version: "v3.2 Full Edition",
-        price: "₹799",
-        tag: "DTP ESSENTIAL",
-        paymentLink: "",
+        version: "In Development",
+        priceLabel: "Status",
+        price: "Coming Soon",
+        tag: "COMING SOON",
+        buttonText: "Coming Soon",
+        customLink: "",
+        comingSoon: true,
         desc: "Complete Odia keyboard manager for fast DTP operators, printing presses, and wedding card designers.",
-        features: ["Lightweight Background App", "Custom Shortcut Keys", "Windows 10 & 11 Ready"]
+        features: [
+          "Lightweight Background App",
+          "Custom Shortcut Keys",
+          "Windows 10 & 11 Ready"
+        ],
+        fullDetailsHTML: ""
       }
     ];
 
@@ -420,70 +582,113 @@
       `;
     }
 
-    // Render Font Packages
+    // Create Single Package Card HTML
+    function createPackageCardHTML(pkg) {
+      const buyLink = getBuyUrl(pkg);
+      const badgeStyle = pkg.category === "premium"
+        ? "bg-amber-500/15 text-amber-300 border-amber-400/30"
+        : "bg-sky-500/15 text-sky-300 border-sky-400/30";
+
+      return `
+        <div class="glass-card rounded-2xl p-3.5 transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <!-- Clickable 1:1 Square Collage -->
+            <div class="cursor-pointer group relative" onclick="openZoomModal('${pkg.id}')">
+              ${buildSquareCollageHTML(pkg, false)}
+              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition rounded-xl flex items-center justify-center">
+                <span class="opacity-0 group-hover:opacity-100 bg-black/85 text-amber-300 text-xs font-semibold px-3 py-1 rounded-full border border-amber-400/60 transition">
+                  Click to Zoom
+                </span>
+              </div>
+            </div>
+
+            <!-- Title & Type In Akruti Label -->
+            <div class="mt-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${badgeStyle}">
+                  ${pkg.badge}
+                </span>
+                <span class="text-xs font-medium text-blue-300">5 Fonts</span>
+              </div>
+              <h3 class="text-base font-bold text-white mt-1.5 leading-snug">${pkg.name}</h3>
+              <p class="text-xs text-amber-300/90 font-medium mt-1">${pkg.subtitle}</p>
+            </div>
+          </div>
+
+          <!-- Price & Direct Buy Now Button -->
+          <div class="mt-4 pt-3 border-t border-blue-800/60 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] text-blue-300/70 block leading-none">Package Price</span>
+              <span class="text-xl font-extrabold text-white">${pkg.price}</span>
+            </div>
+            <a href="${buyLink}" target="_blank" class="bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-bold text-sm px-4 py-2.5 rounded-xl transition shadow-md">
+              Buy Now
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    // Render Font Packages (Separated into Basic & Premium Sections)
     function renderPackages(list) {
-      const grid = document.getElementById("packagesGrid");
+      const basicWrapper = document.getElementById("basicSectionWrapper");
+      const premiumWrapper = document.getElementById("premiumSectionWrapper");
+      const basicGrid = document.getElementById("basicPackagesGrid");
+      const premiumGrid = document.getElementById("premiumPackagesGrid");
       const noResults = document.getElementById("noResults");
 
+      const basicList = list.filter(p => p.category === "basic");
+      const premiumList = list.filter(p => p.category === "premium");
+
       if (list.length === 0) {
-        grid.innerHTML = "";
+        basicWrapper.classList.add("hidden");
+        premiumWrapper.classList.add("hidden");
         noResults.classList.remove("hidden");
         return;
       }
 
       noResults.classList.add("hidden");
-      grid.innerHTML = list.map(pkg => {
-        const buyLink = getBuyUrl(pkg);
 
-        return `
-          <div class="glass-card rounded-2xl p-3.5 transition-all duration-200 flex flex-col justify-between">
-            <div>
-              <!-- Clickable 1:1 Square Collage -->
-              <div class="cursor-pointer group relative" onclick="openZoomModal('${pkg.id}')">
-                ${buildSquareCollageHTML(pkg, false)}
-                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition rounded-xl flex items-center justify-center">
-                  <span class="opacity-0 group-hover:opacity-100 bg-black/85 text-amber-300 text-xs font-semibold px-3 py-1 rounded-full border border-amber-400/60 transition">
-                    Click to Zoom
-                  </span>
-                </div>
-              </div>
+      if (basicList.length > 0) {
+        basicWrapper.classList.remove("hidden");
+        basicGrid.innerHTML = basicList.map(createPackageCardHTML).join("");
+      } else {
+        basicWrapper.classList.add("hidden");
+      }
 
-              <!-- Title & Type In Akruti Label -->
-              <div class="mt-3.5">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-400/30">
-                    ${pkg.badge}
-                  </span>
-                  <span class="text-xs font-medium text-blue-300">5 Fonts</span>
-                </div>
-                <h3 class="text-base font-bold text-white mt-1.5 leading-snug">${pkg.name}</h3>
-                <p class="text-xs text-amber-300/90 font-medium mt-1">${pkg.subtitle}</p>
-              </div>
-            </div>
-
-            <!-- Price & Direct Buy Now Button -->
-            <div class="mt-4 pt-3 border-t border-blue-800/60 flex items-center justify-between gap-3">
-              <div>
-                <span class="text-[11px] text-blue-300/70 block leading-none">Package Price</span>
-                <span class="text-xl font-extrabold text-white">${pkg.price}</span>
-              </div>
-              <a href="${buyLink}" target="_blank" class="bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-bold text-sm px-4 py-2.5 rounded-xl transition shadow-md">
-                Buy Now
-              </a>
-            </div>
-          </div>
-        `;
-      }).join("");
+      if (premiumList.length > 0) {
+        premiumWrapper.classList.remove("hidden");
+        premiumGrid.innerHTML = premiumList.map(createPackageCardHTML).join("");
+      } else {
+        premiumWrapper.classList.add("hidden");
+      }
     }
 
     // Render Softwares
     function renderSoftwares() {
       const grid = document.getElementById("softwaresGrid");
       grid.innerHTML = softwaresList.map(sw => {
-        const buyLink = getBuyUrl(sw);
+        const waMsg = encodeURIComponent(`Hello G Tech Akash, I want to enquire about *${sw.name}* (${sw.price}).`);
+        const actionUrl = (sw.customLink && sw.customLink.trim() !== "")
+          ? sw.customLink.trim()
+          : `https://wa.me/${WHATSAPP_NUMBER}?text=${waMsg}`;
+
+        const actionBtn = sw.comingSoon
+          ? `<button disabled class="bg-slate-700/70 text-blue-200/70 border border-blue-500/30 font-bold text-sm px-5 py-2.5 rounded-xl cursor-not-allowed">
+               ${sw.buttonText}
+             </button>`
+          : `<a href="${actionUrl}" target="_blank" class="bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-bold text-sm px-5 py-2.5 rounded-xl transition shadow-md">
+               ${sw.buttonText}
+             </a>`;
+
+        const detailsButton = (sw.fullDetailsHTML && sw.fullDetailsHTML.trim() !== "")
+          ? `<button onclick="openSoftwareModal('${sw.id}')" class="mt-4 w-full py-2 px-3 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/40 text-xs font-bold transition flex items-center justify-center gap-1.5 odia-text">
+               <span>📋 ସମ୍ପୂର୍ଣ୍ଣ ବିବରଣୀ ଓ ନିୟମ (Full Details & Terms)</span>
+             </button>`
+          : "";
 
         return `
-          <div class="glass-card rounded-2xl p-5 transition-all duration-200 flex flex-col justify-between">
+          <div class="glass-card rounded-2xl p-5 transition-all duration-200 flex flex-col justify-between odia-text">
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
                 <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-sky-500/20 text-sky-300 border border-sky-400/30">
@@ -492,29 +697,49 @@
                 <span class="text-xs font-semibold text-blue-300">${sw.version}</span>
               </div>
               <h3 class="text-xl font-extrabold text-white">${sw.name}</h3>
-              <p class="text-sm text-blue-100/80 mt-2 leading-relaxed">${sw.desc}</p>
+              <p class="text-xs sm:text-sm text-blue-100/85 mt-2 leading-relaxed">${sw.desc}</p>
 
               <ul class="mt-4 space-y-1.5">
                 ${sw.features.map(f => `
-                  <li class="text-xs font-medium text-blue-200 flex items-center gap-2">
-                    <span class="text-amber-400 font-bold">✓</span> ${f}
+                  <li class="text-xs font-medium text-blue-200 flex items-start gap-2">
+                    <span class="text-amber-400 font-bold mt-0.5">✓</span>
+                    <span>${f}</span>
                   </li>
                 `).join("")}
               </ul>
+
+              ${detailsButton}
             </div>
 
-            <div class="mt-6 pt-4 border-t border-blue-800/60 flex items-center justify-between gap-3">
+            <div class="mt-5 pt-4 border-t border-blue-800/60 flex items-center justify-between gap-3">
               <div>
-                <span class="text-[11px] text-blue-300/70 block leading-none">Lifetime License</span>
-                <span class="text-2xl font-extrabold text-white">${sw.price}</span>
+                <span class="text-[11px] text-blue-300/70 block leading-none">${sw.priceLabel}</span>
+                <span class="text-xl font-extrabold ${sw.comingSoon ? 'text-amber-300' : 'text-white'}">${sw.price}</span>
               </div>
-              <a href="${buyLink}" target="_blank" class="bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-bold text-sm px-5 py-2.5 rounded-xl transition shadow-md">
-                Buy Now
-              </a>
+              ${actionBtn}
             </div>
           </div>
         `;
       }).join("");
+    }
+
+    // Software Modal Controls
+    function openSoftwareModal(swId) {
+      const sw = softwaresList.find(s => s.id === swId);
+      if (!sw) return;
+      document.getElementById("swModalTitle").innerText = sw.name;
+      document.getElementById("swModalBody").innerHTML = sw.fullDetailsHTML;
+      document.getElementById("swModalPrice").innerText = `${sw.price} ମାତ୍ର`;
+      
+      const actionBtn = document.getElementById("swModalActionBtn");
+      actionBtn.href = sw.customLink || `https://wa.me/${WHATSAPP_NUMBER}`;
+      actionBtn.innerText = sw.buttonText;
+      
+      document.getElementById("softwareModal").classList.remove("hidden");
+    }
+
+    function closeSoftwareModal() {
+      document.getElementById("softwareModal").classList.add("hidden");
     }
 
     // Search Filter
@@ -525,6 +750,7 @@
         pkg.price.toLowerCase().includes(query) ||
         pkg.badge.toLowerCase().includes(query) ||
         pkg.subtitle.toLowerCase().includes(query) ||
+        pkg.category.toLowerCase().includes(query) ||
         pkg.samples.some(s => s.includes(query))
       );
       renderPackages(filtered);
