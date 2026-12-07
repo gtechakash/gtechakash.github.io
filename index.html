@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>G Tech Akash | Odia Calligraphy Fonts & Software Store</title>
-  <meta name="description" content="Official store of G Tech Akash. Buy Odia Calligraphy Font Packages (Type In Akruti 6.0/7.0) and Odia DTP softwares like Akshar Pro IME and Odia Unicode Converter." />
+  <meta name="description" content="Official store of G Tech Akash (Akash Collections). Buy Odia Calligraphy Font Packages (Type In Akruti 6.0/7.0) and Odia DTP softwares like Akshar Pro IME and Odia Unicode Converter." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -239,41 +239,134 @@
 
       <div class="mt-6 pt-4 border-t border-blue-800/70 flex flex-col sm:flex-row items-center justify-between gap-3">
         <div>
-          <span class="text-xs text-blue-300 font-normal block">ପ୍ରତି PC ପାଇଁ (Lifetime Single PC License)</span>
+          <span id="swModalPriceLabel" class="text-xs text-blue-300 font-normal block">Single User – Single PC License</span>
           <span id="swModalPrice" class="text-2xl font-bold text-amber-400">Rs-999/-</span>
         </div>
         <div class="flex items-center gap-2.5 w-full sm:w-auto">
-          <a href="https://wa.me/916370737638?text=Hello%20G%20Tech%20Akash%2C%20I%20want%20to%20buy%20Odia%20Unicode%20Converter%20(Rs-999)." target="_blank" class="flex-1 sm:flex-initial text-center bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition">
+          <a id="swModalWaBtn" href="https://wa.me/916370737638" target="_blank" class="flex-1 sm:flex-initial text-center bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition">
             WhatsApp: 6370737638
           </a>
           <a id="swModalActionBtn" href="#" target="_blank" class="flex-1 sm:flex-initial text-center bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-bold text-sm px-5 py-2.5 rounded-xl transition shadow-md">
-            Download
+            Contact Us
           </a>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- Policy / Info Modal (About, Privacy Policy, Disclaimer) -->
+  <div id="policyModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="closePolicyModal()">
+    <div class="relative max-w-2xl w-full max-h-[85vh] overflow-y-auto bg-[#08172e] border-2 border-amber-400/70 rounded-2xl p-5 sm:p-6 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between pb-3 border-b border-blue-800/70">
+        <h3 id="policyModalTitle" class="text-xl font-bold text-amber-300">Policy</h3>
+        <button onclick="closePolicyModal()" class="w-8 h-8 rounded-full bg-blue-900/80 text-white hover:bg-blue-800 flex items-center justify-center font-bold border border-blue-600/50">
+          ✕
+        </button>
+      </div>
+      <div id="policyModalBody" class="mt-4 space-y-3 text-sm text-blue-100 leading-relaxed font-normal">
+        <!-- Policy content injected by JS -->
+      </div>
+      <div class="mt-5 pt-3 border-t border-blue-800/70 text-right">
+        <button onclick="closePolicyModal()" class="bg-blue-800 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Footer -->
-  <footer class="bg-[#040c18] text-blue-200/80 border-t border-blue-900/60 mt-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="text-center sm:text-left flex items-center gap-3">
-        <img src="Logo.png" alt="G Tech Akash" class="w-9 h-9 rounded-full object-cover border border-sky-400/60 bg-black hidden sm:block" />
-        <div>
-          <p class="text-white font-bold text-base">G Tech Akash</p>
-          <p class="text-xs text-blue-300/70 mt-0.5">Odia Calligraphy Fonts & Professional DTP Utilities</p>
+  <footer class="bg-[#040c18] text-blue-200/85 border-t border-blue-900/60 mt-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-5">
+
+      <!-- Top Brand & Support Row -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pb-5 border-b border-blue-900/50">
+        <div class="text-center sm:text-left flex items-center gap-3">
+          <img src="Logo.png" alt="G Tech Akash" class="w-10 h-10 rounded-full object-cover border border-sky-400/60 bg-black" />
+          <div>
+            <p class="text-white font-bold text-base">G Tech Akash (Akash Collections)</p>
+            <p class="text-xs text-blue-300/70 mt-0.5">Odia Calligraphy Fonts & Professional DTP Utilities</p>
+          </div>
+        </div>
+        <div class="text-center sm:text-right text-xs text-blue-300/80">
+          <p>WhatsApp Order & Support: <a href="https://wa.me/916370737638" target="_blank" class="text-amber-400 font-semibold hover:underline">+91 6370737638</a></p>
         </div>
       </div>
-      <div class="text-center sm:text-right text-xs text-blue-300/70">
-        <p>WhatsApp Order & Support: <a href="https://wa.me/916370737638" target="_blank" class="text-amber-400 font-semibold hover:underline">+91 6370737638</a></p>
-        <p class="mt-1">© 2026 G Tech Akash. All Rights Reserved.</p>
+
+      <!-- Center Copyright & Policy Links -->
+      <div class="text-center space-y-2.5">
+        <p class="text-lg sm:text-xl font-extrabold text-white tracking-tight">
+          © 2025–2026 Akash Collections. All Rights Reserved.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-sky-300">
+          <a href="https://wa.me/916370737638?text=Hello%20G%20Tech%20Akash%2C%20I%20want%20to%20contact%20you." target="_blank" class="underline hover:text-amber-400 transition">Contact Us</a>
+          <span class="text-blue-500">,</span>
+          <button type="button" onclick="openPolicyModal('about')" class="underline hover:text-amber-400 transition">About</button>
+          <span class="text-blue-500">,</span>
+          <button type="button" onclick="openPolicyModal('privacy')" class="underline hover:text-amber-400 transition">Privacy Policy</button>
+          <span class="text-blue-500">,</span>
+          <button type="button" onclick="openPolicyModal('disclaimer')" class="underline hover:text-amber-400 transition">Disclaimer</button>
+        </div>
       </div>
+
+      <!-- Full Disclaimer Notice -->
+      <div class="bg-[#071426] border border-blue-900/60 rounded-xl p-4 text-xs text-blue-200/85 leading-relaxed">
+        <p>
+          <strong class="font-bold text-white">Disclaimer:</strong> G Tech Akash (Akash Collections) provides original Odia Calligraphy Fonts, font-related resources, software tutorials, and digital products. Only original content created by us is claimed as our intellectual property. All third-party fonts, software, trademarks, and logos belong to their respective owners. We do not claim ownership of third-party materials. Any modified third-party fonts are subject to their original licence terms and applicable copyright laws. References to third-party products do not imply official affiliation or endorsement. Please verify product compatibility and licensing terms before use.
+        </p>
+        <p class="mt-3 pt-2.5 border-t border-blue-900/50 text-blue-300 font-medium">
+          © 2026 G Tech Akash | All Rights Reserved for original content owned by us.
+        </p>
+      </div>
+
     </div>
   </footer>
 
   <script>
     const WHATSAPP_NUMBER = "916370737638";
     let currentTab = "fonts";
+
+    // Policy Modal Content
+    const policyContents = {
+      about: {
+        title: "About G Tech Akash (Akash Collections)",
+        html: `
+          <p><strong class="font-bold text-white">G Tech Akash (Akash Collections)</strong> is an independent digital creative studio and software utility provider operated by <strong class="font-bold text-amber-300">Mr. Akash Kumar</strong>.</p>
+          <p>We specialize in designing Odia Calligraphy Font Packages compatible with Akruti 6.0 / 7.0 for wedding invitation cards, flex banners, movie posters, and YouTube thumbnails, along with practical Windows DTP utilities like <strong class="font-bold text-white">Akshar Pro IME</strong> and <strong class="font-bold text-white">Odia Unicode Converter</strong>.</p>
+          <p>For direct support, custom queries, or software licensing, reach out via WhatsApp or Call at <strong class="font-bold text-amber-300">+91 6370737638</strong>.</p>
+        `
+      },
+      privacy: {
+        title: "Privacy Policy",
+        html: `
+          <p>At <strong class="font-bold text-white">G Tech Akash (Akash Collections)</strong>, we respect your privacy and are committed to protecting any personal details you share during purchases or support enquiries.</p>
+          <p><strong class="font-bold text-white">1. Payment Security:</strong> All online payments are processed securely through verified third-party payment gateways (such as Razorpay). We do not store your card, UPI PIN, or banking credentials on our website.</p>
+          <p><strong class="font-bold text-white">2. Information Usage:</strong> Contact details (such as your name, email, or WhatsApp number) shared for software activation or digital delivery are used strictly for order fulfillment, license verification, and customer support.</p>
+          <p><strong class="font-bold text-white">3. No Third-Party Sharing:</strong> We never sell, rent, or trade your personal contact information to third parties.</p>
+        `
+      },
+      disclaimer: {
+        title: "Legal Disclaimer",
+        html: `
+          <p><strong class="font-bold text-white">Disclaimer:</strong> G Tech Akash (Akash Collections) provides original Odia Calligraphy Fonts, font-related resources, software tutorials, and digital products. Only original content created by us is claimed as our intellectual property.</p>
+          <p>All third-party fonts, software, trademarks, and logos belong to their respective owners. We do not claim ownership of third-party materials. Any modified third-party fonts are subject to their original licence terms and applicable copyright laws.</p>
+          <p>References to third-party products do not imply official affiliation or endorsement. Please verify product compatibility and licensing terms before use.</p>
+          <p class="font-semibold text-amber-300 pt-2">© 2026 G Tech Akash | All Rights Reserved for original content owned by us.</p>
+        `
+      }
+    };
+
+    function openPolicyModal(type) {
+      const data = policyContents[type];
+      if (!data) return;
+      document.getElementById("policyModalTitle").innerText = data.title;
+      document.getElementById("policyModalBody").innerHTML = data.html;
+      document.getElementById("policyModal").classList.remove("hidden");
+    }
+
+    function closePolicyModal() {
+      document.getElementById("policyModal").classList.add("hidden");
+    }
 
     // 8 Font Packages Data (All 8 Razorpay Payment Links Verified)
     const fontPackages = [
@@ -423,21 +516,89 @@
       {
         id: "akshar-pro",
         name: "Akshar Pro IME",
-        version: "v2.5 (32-bit & 64-bit)",
-        priceLabel: "Price",
+        version: "v1.0 (32-bit & 64-bit)",
+        priceLabel: "Fixed Price – No Discount",
         price: "Rs-3499/- Only",
-        tag: "MOST POPULAR",
+        tag: "SMART TYPING SOLUTION",
         image: "Akshar Pro IME.jpg",
+        videoDemoUrl: "https://youtu.be/sEZjae6esmA",
         buttonText: "Contact Us",
         customLink: "",
         comingSoon: false,
-        descHTML: `<span class="font-normal">Direct Odia typing in <strong class="font-bold text-white">Photoshop, CorelDRAW, InDesign, and MS Office</strong> with <strong class="font-bold text-white">Phonetic & Inscript</strong> layouts. Supports Akruti & Unicode.</span>`,
+        descHTML: `<span class="font-normal text-blue-100"><strong class="font-bold text-white">AKSHAR PRO IME</strong> ହେଉଛି ଏକ ଆଧୁନିକ ଏବଂ ସହଜ <strong class="font-bold text-white">Typing Software</strong>, ଯାହା <strong class="font-bold text-amber-300">ଓଡ଼ିଆ, ହିନ୍ଦୀ ସମେତ ବିଭିନ୍ନ ଭାଷାରେ</strong> DTP, Designing ଏବଂ Document Typing କାର୍ଯ୍ୟକୁ ଅଧିକ ସରଳ ଓ ଦ୍ରୁତ କରିଥାଏ।</span>`,
         featuresHTML: [
-          `<strong class="font-bold text-white">32-bit & 64-bit Support:</strong> <span class="font-normal">Works smoothly in all design apps</span>`,
-          `<strong class="font-bold text-white">Dual Keyboard:</strong> <span class="font-normal">English Phonetic + Inscript layouts</span>`,
-          `<strong class="font-bold text-white">Direct Typing:</strong> <span class="font-normal">No extra font bundling hassle</span>`
+          `<strong class="font-bold text-white">Easy Typing Experience:</strong> <span class="font-normal text-blue-100">Akruti ପରି ସହଜ ଏବଂ ସୁବିଧାଜନକ Typing Experience</span>`,
+          `<strong class="font-bold text-white">Multiple Typing Layouts:</strong> <span class="font-normal text-blue-100">Akruti ଏବଂ ShreeLipi ଭଳି ବିଭିନ୍ନ Typing Layouts</span>`,
+          `<strong class="font-bold text-white">All-in-One Solution:</strong> <span class="font-normal text-blue-100">Built-in Unicode Converter ଓ ବିଭିନ୍ନ Typing Tools</span>`,
+          `<strong class="font-bold text-white">Multiple Language Support:</strong> <span class="font-normal text-blue-100">ଓଡ଼ିଆ ଓ ହିନ୍ଦୀ ସମେତ ବିଭିନ୍ନ ଭାଷାରେ Typing ସୁବିଧା</span>`,
+          `<strong class="font-bold text-white">Software Compatibility:</strong> <span class="font-normal text-blue-100">32-bit ଏବଂ 64-bit Applications ସହିତ Compatibility</span>`
         ],
-        fullDetailsHTML: ""
+        fullDetailsHTML: `
+          <div class="space-y-1">
+            <p class="font-bold text-amber-300 text-base">🙏 ନମସ୍କାର! AKSHAR PRO IME – Smart Typing Solution</p>
+            <p class="font-normal text-blue-100 leading-relaxed">
+              <strong class="font-bold text-white">AKSHAR PRO IME</strong> ହେଉଛି ଏକ ଆଧୁନିକ ଏବଂ ସହଜ <strong class="font-bold text-white">Typing Software</strong>, ଯାହା ଓଡ଼ିଆ, ହିନ୍ଦୀ ସମେତ ବିଭିନ୍ନ ଭାଷାରେ Typing କାର୍ଯ୍ୟକୁ ଅଧିକ ସରଳ, ଦ୍ରୁତ ଏବଂ ସୁବିଧାଜନକ କରିଥାଏ। ଏହାର ବିଭିନ୍ନ Typing Layouts ଏବଂ ଉପଯୋଗୀ Tools ମାଧ୍ୟମରେ ଆପଣ <strong class="font-bold text-white">DTP, Designing ଏବଂ Document Typing</strong> କାର୍ଯ୍ୟକୁ ସହଜରେ କରିପାରିବେ।
+            </p>
+          </div>
+
+          <div class="bg-[#0c2344]/80 border border-red-500/40 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h4 class="font-bold text-white text-sm sm:text-base">🎬 AKSHAR PRO IME – VIDEO DEMO</h4>
+              <p class="text-xs font-normal text-blue-200 mt-0.5">AKSHAR PRO IME ର କାର୍ଯ୍ୟପ୍ରଣାଳୀ, Features ଏବଂ Typing Experience ବିଷୟରେ ଜାଣିବା ପାଇଁ ଆମର Video Demo ଦେଖନ୍ତୁ।</p>
+            </div>
+            <a href="https://youtu.be/sEZjae6esmA" target="_blank" class="shrink-0 inline-flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition shadow-md">
+              <span>▶ Watch Video Demo</span>
+            </a>
+          </div>
+
+          <div class="bg-[#0c2344]/80 border border-blue-700/60 rounded-xl p-4">
+            <h4 class="font-bold text-amber-300 text-base mb-2.5">⌨️ SPECIAL FEATURES</h4>
+            <ul class="space-y-2 text-xs sm:text-sm text-blue-100 font-normal">
+              <li>✅ <strong class="font-bold text-white">Easy Typing Experience:</strong> Akruti ପରି ସହଜ ଏବଂ ସୁବିଧାଜନକ Typing Experience।</li>
+              <li>✅ <strong class="font-bold text-white">Multiple Typing Layouts:</strong> Akruti ଏବଂ ShreeLipi ଭଳି ବିଭିନ୍ନ Typing Layouts।</li>
+              <li>✅ <strong class="font-bold text-white">All-in-One Solution:</strong> ଗୋଟିଏ Software ରେ ବିଭିନ୍ନ Typing Features ଏବଂ Tools।</li>
+              <li>✅ <strong class="font-bold text-white">Multiple Language Support:</strong> ଓଡ଼ିଆ ଓ ହିନ୍ଦୀ ସମେତ ବିଭିନ୍ନ ଭାଷାରେ Typing ସୁବିଧା।</li>
+              <li>✅ <strong class="font-bold text-white">Software Compatibility:</strong> 32-bit ଏବଂ 64-bit Applications ସହିତ Compatibility।</li>
+            </ul>
+          </div>
+
+          <div class="bg-[#0c2344]/80 border border-amber-500/40 rounded-xl p-4">
+            <h4 class="font-bold text-amber-300 text-base mb-1">💰 SOFTWARE PRICING & PACKAGE</h4>
+            <p class="text-sm sm:text-base font-bold text-white">🔷 AKSHAR PRO IME 1.0 – ₹3,499/- (Fixed Price • No Discount)</p>
+            <p class="text-xs font-semibold text-sky-300 mt-1 mb-2">ଏଥିରେ ଆପଣ ପାଇବେ (License: Single User – Single PC):</p>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-blue-100 font-normal">
+              <li>✅ <strong class="font-bold text-white">All Typing Features & Tools</strong></li>
+              <li>✅ <strong class="font-bold text-white">All Available Languages & Layouts</strong></li>
+              <li>✅ <strong class="font-bold text-white">Built-in Unicode Converter</strong></li>
+              <li>✅ <strong class="font-bold text-white">Lifetime Access to Version 1.0</strong></li>
+              <li>✅ <strong class="font-bold text-white">Updates within Version 1.0</strong></li>
+            </ul>
+          </div>
+
+          <div class="bg-amber-950/35 border border-amber-400/40 rounded-xl p-4">
+            <h4 class="font-bold text-amber-300 text-base mb-1.5">⚠️ IMPORTANT NOTICE</h4>
+            <p class="text-xs sm:text-sm font-normal text-blue-100 leading-relaxed">
+              <strong class="font-bold text-white">AKSHAR PRO IME ଏକ Typing-Based Software, Font Software ନୁହେଁ।</strong> ଏହି Software ର ନିଜସ୍ୱ କୌଣସି Font ନାହିଁ। Typing କରିବା ପାଇଁ ଆପଣଙ୍କ Computer ରେ ଆବଶ୍ୟକୀୟ <strong class="font-bold text-amber-300">Akruti କିମ୍ବା ShreeLipi Fonts</strong> ପୂର୍ବରୁ Install ହୋଇଥିବା ଆବଶ୍ୟକ।
+            </p>
+          </div>
+
+          <div class="bg-red-950/30 border border-red-400/30 rounded-xl p-4">
+            <h4 class="font-bold text-amber-300 text-base mb-2">📌 LICENSE TERMS & CONDITIONS</h4>
+            <ul class="space-y-2 text-xs sm:text-sm text-blue-100 font-normal">
+              <li><strong class="font-bold text-white">1. License & Activation:</strong> Software License ଗୋଟିଏ User ଏବଂ ଗୋଟିଏ PC ପାଇଁ ଉପଲବ୍ଧ। License Key ମାଧ୍ୟମରେ Software Activation କରାଯିବ।</li>
+              <li><strong class="font-bold text-white">2. PC Binding:</strong> License ଆପଣଙ୍କ PC ର Motherboard ଏବଂ Processor ସହିତ Linked ରହିବ।</li>
+              <li><strong class="font-bold text-white">3. Hardware Change & License Transfer:</strong> PC Repair, Hardware Change କିମ୍ବା ଅନ୍ୟ PC କୁ License Transfer କରିବା କ୍ଷେତ୍ରରେ ଲାଗୁଥିବା Deactivation ଏବଂ Support Policy ଅନୁସାରେ ପ୍ରକ୍ରିୟା କରାଯିବ।</li>
+              <li><strong class="font-bold text-white">4. Version & Update Policy:</strong> Lifetime Access ଏବଂ Updates କେବଳ Version 1.0 ପାଇଁ ଲାଗୁ ହେବ। Version 2.0 କିମ୍ବା ଭବିଷ୍ୟତର Major Version Updates ଏଥିରେ ଅନ୍ତର୍ଭୁକ୍ତ ନୁହେଁ।</li>
+              <li><strong class="font-bold text-white">5. Additional License:</strong> ଅନ୍ୟ PC ରେ Software ବ୍ୟବହାର କରିବା ପାଇଁ ପୃଥକ License କ୍ରୟ କରିବାକୁ ପଡ଼ିବ। ଏଥିପାଇଁ ଅତିରିକ୍ତ License Fee ଲାଗୁ ହେବ।</li>
+            </ul>
+          </div>
+
+          <div class="text-center bg-blue-950/60 border border-sky-500/30 rounded-xl p-3.5">
+            <p class="text-xs sm:text-sm font-bold text-white">📩 GET AKSHAR PRO IME — Price: ₹3,499/- (Fixed Price – No Discount)</p>
+            <p class="text-xs font-normal text-blue-200 mt-1">ଆପଣଙ୍କ Typing କାର୍ଯ୍ୟକୁ ଅଧିକ ସରଳ ଏବଂ ସୁବିଧାଜନକ କରନ୍ତୁ AKSHAR PRO IME ସହିତ। For Software Purchase & Enquiries, Contact Us.</p>
+            <p class="text-xs font-bold text-amber-300 mt-1.5">Regards: G Tech Akash (Mr. Akash Kumar) • WhatsApp: 6370737638</p>
+          </div>
+        `
       },
       {
         id: "odia-converter",
@@ -447,6 +608,7 @@
         price: "Rs-999/-",
         tag: "LIFETIME LICENSE",
         image: "Odia Unicode Converter.png",
+        videoDemoUrl: "",
         buttonText: "Download",
         customLink: "https://drive.google.com/file/d/1pN7HQtgWdLK3NoA-CHJZ4A-qeSRY4JBL/view?usp=sharing",
         comingSoon: false,
@@ -513,6 +675,7 @@
         price: "Coming Soon",
         tag: "COMING SOON",
         image: "",
+        videoDemoUrl: "",
         buttonText: "Coming Soon",
         customLink: "",
         comingSoon: true,
@@ -670,6 +833,12 @@
              </div>`
           : "";
 
+        const videoDemoBtn = (sw.videoDemoUrl && sw.videoDemoUrl.trim() !== "")
+          ? `<a href="${sw.videoDemoUrl}" target="_blank" class="mt-3 w-full py-2 px-3 rounded-xl bg-red-600/20 hover:bg-red-600/30 text-red-300 border border-red-500/40 text-xs font-bold transition flex items-center justify-center gap-1.5">
+               <span>🎬 Watch Video Demo (YouTube)</span>
+             </a>`
+          : "";
+
         const actionBtn = sw.comingSoon
           ? `<button disabled class="bg-slate-700/70 text-blue-200/70 border border-blue-500/30 font-bold text-sm px-5 py-2.5 rounded-xl cursor-not-allowed">
                ${sw.buttonText}
@@ -679,7 +848,7 @@
              </a>`;
 
         const detailsButton = (sw.fullDetailsHTML && sw.fullDetailsHTML.trim() !== "")
-          ? `<button onclick="openSoftwareModal('${sw.id}')" class="mt-4 w-full py-2 px-3 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/40 text-xs font-bold transition flex items-center justify-center gap-1.5 odia-text">
+          ? `<button onclick="openSoftwareModal('${sw.id}')" class="mt-2.5 w-full py-2 px-3 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/40 text-xs font-bold transition flex items-center justify-center gap-1.5 odia-text">
                <span>📋 ସମ୍ପୂର୍ଣ୍ଣ ବିବରଣୀ ଓ ନିୟମ (Full Details & Terms)</span>
              </button>`
           : "";
@@ -706,6 +875,7 @@
                 `).join("")}
               </ul>
 
+              ${videoDemoBtn}
               ${detailsButton}
             </div>
 
@@ -721,6 +891,30 @@
       }).join("");
 
       return list.length;
+    }
+
+    // Software Modal Controls
+    function openSoftwareModal(swId) {
+      const sw = softwaresList.find(s => s.id === swId);
+      if (!sw) return;
+      document.getElementById("swModalTitle").innerText = sw.name;
+      document.getElementById("swModalBody").innerHTML = sw.fullDetailsHTML;
+      document.getElementById("swModalPriceLabel").innerText = sw.priceLabel;
+      document.getElementById("swModalPrice").innerText = sw.price;
+      
+      const waMsg = encodeURIComponent(`Hello G Tech Akash, I want to buy *${sw.name}* (${sw.price}).`);
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${waMsg}`;
+      document.getElementById("swModalWaBtn").href = waUrl;
+      
+      const actionBtn = document.getElementById("swModalActionBtn");
+      actionBtn.href = (sw.customLink && sw.customLink.trim() !== "") ? sw.customLink.trim() : waUrl;
+      actionBtn.innerText = sw.buttonText;
+      
+      document.getElementById("softwareModal").classList.remove("hidden");
+    }
+
+    function closeSoftwareModal() {
+      document.getElementById("softwareModal").classList.add("hidden");
     }
 
     // Unified Live Search Handler (Works on Fonts & Softwares)
@@ -838,25 +1032,6 @@
         `;
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    // Software Modal Controls
-    function openSoftwareModal(swId) {
-      const sw = softwaresList.find(s => s.id === swId);
-      if (!sw) return;
-      document.getElementById("swModalTitle").innerText = sw.name;
-      document.getElementById("swModalBody").innerHTML = sw.fullDetailsHTML;
-      document.getElementById("swModalPrice").innerText = `${sw.price} ମାତ୍ର`;
-      
-      const actionBtn = document.getElementById("swModalActionBtn");
-      actionBtn.href = sw.customLink || `https://wa.me/${WHATSAPP_NUMBER}`;
-      actionBtn.innerText = sw.buttonText;
-      
-      document.getElementById("softwareModal").classList.remove("hidden");
-    }
-
-    function closeSoftwareModal() {
-      document.getElementById("softwareModal").classList.add("hidden");
     }
 
     // Zoom Modal Controls
