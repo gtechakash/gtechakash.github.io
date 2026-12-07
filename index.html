@@ -92,9 +92,9 @@
       </nav>
 
       <!-- Direct WhatsApp Support -->
-      <a href="https://wa.me/916370737638?text=Hello%20G%20Tech%20Akash%2C%20I%20visited%20your%20website%20and%20have%20a%20query." target="_blank" class="hidden sm:inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition shadow-md">
+      <button type="button" onclick="openInfoModal('contact')" class="hidden sm:inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition shadow-md">
         <span>WhatsApp Support</span>
-      </a>
+      </button>
     </div>
   </header>
 
@@ -254,27 +254,22 @@
     </div>
   </div>
 
-  <!-- Policy / Info Modal (About, Privacy Policy, Disclaimer) -->
-  <div id="policyModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="closePolicyModal()">
-    <div class="relative max-w-2xl w-full max-h-[85vh] overflow-y-auto bg-[#08172e] border-2 border-amber-400/70 rounded-2xl p-5 sm:p-6 shadow-2xl" onclick="event.stopPropagation()">
+  <!-- Functional Modal for Contact Us, About, Privacy Policy, Disclaimer -->
+  <div id="infoModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeInfoModal()">
+    <div class="relative max-w-2xl w-full max-h-[88vh] overflow-y-auto bg-[#08172e] border-2 border-amber-400/70 rounded-2xl p-5 sm:p-6 shadow-2xl" onclick="event.stopPropagation()">
       <div class="flex items-center justify-between pb-3 border-b border-blue-800/70">
-        <h3 id="policyModalTitle" class="text-xl font-bold text-amber-300">Policy</h3>
-        <button onclick="closePolicyModal()" class="w-8 h-8 rounded-full bg-blue-900/80 text-white hover:bg-blue-800 flex items-center justify-center font-bold border border-blue-600/50">
+        <h3 id="infoModalTitle" class="text-xl font-bold text-amber-300">Title</h3>
+        <button onclick="closeInfoModal()" class="w-8 h-8 rounded-full bg-blue-900/80 text-white hover:bg-blue-800 flex items-center justify-center font-bold border border-blue-600/50">
           ✕
         </button>
       </div>
-      <div id="policyModalBody" class="mt-4 space-y-3 text-sm text-blue-100 leading-relaxed font-normal">
-        <!-- Policy content injected by JS -->
-      </div>
-      <div class="mt-5 pt-3 border-t border-blue-800/70 text-right">
-        <button onclick="closePolicyModal()" class="bg-blue-800 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition">
-          Close
-        </button>
+      <div id="infoModalBody" class="mt-4 space-y-3.5 text-sm text-blue-100 leading-relaxed font-normal">
+        <!-- Functional content injected by JS -->
       </div>
     </div>
   </div>
 
-  <!-- Footer -->
+  <!-- Clean, Single-Disclaimer Footer (2026–2027) -->
   <footer class="bg-[#040c18] text-blue-200/85 border-t border-blue-900/60 mt-14">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-5">
 
@@ -292,31 +287,21 @@
         </div>
       </div>
 
-      <!-- Center Copyright & Policy Links -->
-      <div class="text-center space-y-2.5">
+      <!-- Center Copyright (2026–2027) & Functional Links -->
+      <div class="text-center space-y-3">
         <p class="text-lg sm:text-xl font-extrabold text-white tracking-tight">
-          © 2025–2026 Akash Collections. All Rights Reserved.
+          © 2026–2027 Akash Collections. All Rights Reserved.
         </p>
 
         <div class="flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-sky-300">
-          <a href="https://wa.me/916370737638?text=Hello%20G%20Tech%20Akash%2C%20I%20want%20to%20contact%20you." target="_blank" class="underline hover:text-amber-400 transition">Contact Us</a>
+          <a href="#contact" onclick="event.preventDefault(); openInfoModal('contact')" class="underline hover:text-amber-400 transition">Contact Us</a>
           <span class="text-blue-500">,</span>
-          <button type="button" onclick="openPolicyModal('about')" class="underline hover:text-amber-400 transition">About</button>
+          <a href="#about" onclick="event.preventDefault(); openInfoModal('about')" class="underline hover:text-amber-400 transition">About</a>
           <span class="text-blue-500">,</span>
-          <button type="button" onclick="openPolicyModal('privacy')" class="underline hover:text-amber-400 transition">Privacy Policy</button>
+          <a href="#privacy" onclick="event.preventDefault(); openInfoModal('privacy')" class="underline hover:text-amber-400 transition">Privacy Policy</a>
           <span class="text-blue-500">,</span>
-          <button type="button" onclick="openPolicyModal('disclaimer')" class="underline hover:text-amber-400 transition">Disclaimer</button>
+          <a href="#disclaimer" onclick="event.preventDefault(); openInfoModal('disclaimer')" class="underline hover:text-amber-400 transition">Disclaimer</a>
         </div>
-      </div>
-
-      <!-- Full Disclaimer Notice -->
-      <div class="bg-[#071426] border border-blue-900/60 rounded-xl p-4 text-xs text-blue-200/85 leading-relaxed">
-        <p>
-          <strong class="font-bold text-white">Disclaimer:</strong> G Tech Akash (Akash Collections) provides original Odia Calligraphy Fonts, font-related resources, software tutorials, and digital products. Only original content created by us is claimed as our intellectual property. All third-party fonts, software, trademarks, and logos belong to their respective owners. We do not claim ownership of third-party materials. Any modified third-party fonts are subject to their original licence terms and applicable copyright laws. References to third-party products do not imply official affiliation or endorsement. Please verify product compatibility and licensing terms before use.
-        </p>
-        <p class="mt-3 pt-2.5 border-t border-blue-900/50 text-blue-300 font-medium">
-          © 2026 G Tech Akash | All Rights Reserved for original content owned by us.
-        </p>
       </div>
 
     </div>
@@ -326,47 +311,107 @@
     const WHATSAPP_NUMBER = "916370737638";
     let currentTab = "fonts";
 
-    // Policy Modal Content
-    const policyContents = {
+    // Functional Sections Data (Contact Us Form + About + Privacy Policy + Single Disclaimer)
+    const infoSections = {
+      contact: {
+        title: "Contact Us — G Tech Akash",
+        html: `
+          <p class="text-blue-100">Have a question about <strong class="font-bold text-white">Odia Calligraphy Font Packages</strong> or <strong class="font-bold text-white">Akshar Pro IME / Odia Unicode Converter</strong>? Send your message directly to our WhatsApp support desk below:</p>
+
+          <form onsubmit="submitWhatsAppContact(event)" class="space-y-3 bg-[#0c2344]/80 border border-blue-700/60 rounded-xl p-4">
+            <div>
+              <label class="block text-xs font-bold text-sky-300 mb-1">Your Name *</label>
+              <input type="text" id="contactName" required placeholder="Enter your full name" class="w-full px-3.5 py-2 bg-[#071324] border border-blue-600/60 rounded-lg text-sm text-white placeholder-blue-300/50 focus:outline-none focus:border-amber-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-sky-300 mb-1">Select Product / Topic</label>
+              <select id="contactTopic" class="w-full px-3.5 py-2 bg-[#071324] border border-blue-600/60 rounded-lg text-sm text-white focus:outline-none focus:border-amber-400">
+                <option value="Basic Font Package (₹499)">Basic Font Package (₹499)</option>
+                <option value="Premium Font Package (₹999)">Premium Font Package (₹999)</option>
+                <option value="Akshar Pro IME 1.0 (₹3,499)">Akshar Pro IME 1.0 (₹3,499)</option>
+                <option value="Odia Unicode Converter (₹999)">Odia Unicode Converter (₹999)</option>
+                <option value="License Activation / Support">License Activation / Technical Support</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-sky-300 mb-1">Your Message *</label>
+              <textarea id="contactMsg" rows="3" required placeholder="Write your query or order details here..." class="w-full px-3.5 py-2 bg-[#071324] border border-blue-600/60 rounded-lg text-sm text-white placeholder-blue-300/50 focus:outline-none focus:border-amber-400"></textarea>
+            </div>
+            <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm py-2.5 px-4 rounded-xl transition shadow-md">
+              Send Direct Message on WhatsApp
+            </button>
+          </form>
+
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-2 pt-2 text-xs text-blue-200">
+            <span><strong class="font-bold text-white">Owner:</strong> Mr. Akash Kumar (G Tech Akash)</span>
+            <a href="tel:+916370737638" class="text-amber-300 font-bold hover:underline">Call Direct: +91 6370737638</a>
+          </div>
+        `
+      },
       about: {
         title: "About G Tech Akash (Akash Collections)",
         html: `
-          <p><strong class="font-bold text-white">G Tech Akash (Akash Collections)</strong> is an independent digital creative studio and software utility provider operated by <strong class="font-bold text-amber-300">Mr. Akash Kumar</strong>.</p>
-          <p>We specialize in designing Odia Calligraphy Font Packages compatible with Akruti 6.0 / 7.0 for wedding invitation cards, flex banners, movie posters, and YouTube thumbnails, along with practical Windows DTP utilities like <strong class="font-bold text-white">Akshar Pro IME</strong> and <strong class="font-bold text-white">Odia Unicode Converter</strong>.</p>
-          <p>For direct support, custom queries, or software licensing, reach out via WhatsApp or Call at <strong class="font-bold text-amber-300">+91 6370737638</strong>.</p>
+          <p><strong class="font-bold text-white">G Tech Akash (Akash Collections)</strong> is a dedicated Odia digital design and desktop utility brand founded by <strong class="font-bold text-amber-300">Mr. Akash Kumar</strong>.</p>
+          <p>We create high-precision <strong class="font-bold text-white">Odia Calligraphy Font Packages</strong> compatible with Akruti 6.0 / 7.0 for wedding invitation cards, flex banners, movie posters, and YouTube thumbnails.</p>
+          <p>Alongside calligraphy fonts, we develop practical Windows DTP utilities including <strong class="font-bold text-white">Akshar Pro IME</strong> (smart multi-language typing solution for 32-bit & 64-bit applications) and <strong class="font-bold text-white">Odia Unicode Converter</strong> (one-click Akruti ↔ Unicode conversion tool).</p>
+          <div class="bg-[#0c2344]/80 border border-blue-700/60 rounded-xl p-3.5 text-xs space-y-1">
+            <p><strong class="font-bold text-white">Official Store:</strong> gtechakash.github.io</p>
+            <p><strong class="font-bold text-white">Customer Support:</strong> +91 6370737638 (WhatsApp & Call)</p>
+          </div>
         `
       },
       privacy: {
         title: "Privacy Policy",
         html: `
-          <p>At <strong class="font-bold text-white">G Tech Akash (Akash Collections)</strong>, we respect your privacy and are committed to protecting any personal details you share during purchases or support enquiries.</p>
-          <p><strong class="font-bold text-white">1. Payment Security:</strong> All online payments are processed securely through verified third-party payment gateways (such as Razorpay). We do not store your card, UPI PIN, or banking credentials on our website.</p>
-          <p><strong class="font-bold text-white">2. Information Usage:</strong> Contact details (such as your name, email, or WhatsApp number) shared for software activation or digital delivery are used strictly for order fulfillment, license verification, and customer support.</p>
-          <p><strong class="font-bold text-white">3. No Third-Party Sharing:</strong> We never sell, rent, or trade your personal contact information to third parties.</p>
+          <p><strong class="font-bold text-white">G Tech Akash (Akash Collections)</strong> respects your privacy and ensures complete transparency regarding how customer information is handled.</p>
+          <ul class="space-y-2 text-xs sm:text-sm">
+            <li><strong class="font-bold text-white">1. Payment Gateway Security:</strong> All online payments are processed securely through verified payment gateways (such as Razorpay). We never collect or store your debit/credit card numbers, UPI PIN, or net-banking passwords on our website.</li>
+            <li><strong class="font-bold text-white">2. Customer Data Usage:</strong> Information provided during software activation or support requests (name, phone/WhatsApp number, or Hardware/PC ID) is used strictly for generating single-PC licenses, delivering digital files, and providing technical support.</li>
+            <li><strong class="font-bold text-white">3. Zero Data Sharing:</strong> We do not sell, rent, or share customer contact details with any external marketing agency or third party.</li>
+          </ul>
         `
       },
       disclaimer: {
-        title: "Legal Disclaimer",
+        title: "Disclaimer",
         html: `
           <p><strong class="font-bold text-white">Disclaimer:</strong> G Tech Akash (Akash Collections) provides original Odia Calligraphy Fonts, font-related resources, software tutorials, and digital products. Only original content created by us is claimed as our intellectual property.</p>
           <p>All third-party fonts, software, trademarks, and logos belong to their respective owners. We do not claim ownership of third-party materials. Any modified third-party fonts are subject to their original licence terms and applicable copyright laws.</p>
           <p>References to third-party products do not imply official affiliation or endorsement. Please verify product compatibility and licensing terms before use.</p>
-          <p class="font-semibold text-amber-300 pt-2">© 2026 G Tech Akash | All Rights Reserved for original content owned by us.</p>
+          <p class="pt-2 border-t border-blue-800/60 text-xs font-semibold text-amber-300">© 2026–2027 Akash Collections (G Tech Akash). All Rights Reserved for original content owned by us.</p>
         `
       }
     };
 
-    function openPolicyModal(type) {
-      const data = policyContents[type];
-      if (!data) return;
-      document.getElementById("policyModalTitle").innerText = data.title;
-      document.getElementById("policyModalBody").innerHTML = data.html;
-      document.getElementById("policyModal").classList.remove("hidden");
+    function openInfoModal(key) {
+      const item = infoSections[key];
+      if (!item) return;
+      document.getElementById("infoModalTitle").innerText = item.title;
+      document.getElementById("infoModalBody").innerHTML = item.html;
+      document.getElementById("infoModal").classList.remove("hidden");
+      history.replaceState(null, "", "#" + key);
     }
 
-    function closePolicyModal() {
-      document.getElementById("policyModal").classList.add("hidden");
+    function closeInfoModal() {
+      document.getElementById("infoModal").classList.add("hidden");
+      history.replaceState(null, "", window.location.pathname);
     }
+
+    function submitWhatsAppContact(event) {
+      event.preventDefault();
+      const name = document.getElementById("contactName").value.trim();
+      const topic = document.getElementById("contactTopic").value;
+      const msg = document.getElementById("contactMsg").value.trim();
+      const fullText = `Hello G Tech Akash,%0A*Name:* ${encodeURIComponent(name)}%0A*Product:* ${encodeURIComponent(topic)}%0A*Message:* ${encodeURIComponent(msg)}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${fullText}`, "_blank");
+    }
+
+    // Open direct section if URL has #contact, #about, #privacy, or #disclaimer
+    window.addEventListener("DOMContentLoaded", () => {
+      const hash = window.location.hash.replace("#", "").toLowerCase();
+      if (infoSections[hash]) {
+        openInfoModal(hash);
+      }
+    });
 
     // 8 Font Packages Data (All 8 Razorpay Payment Links Verified)
     const fontPackages = [
