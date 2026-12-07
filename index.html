@@ -272,8 +272,7 @@
   <script>
     const WHATSAPP_NUMBER = "916370737638";
 
-    // 8 Font Packages Data
-    // category: "basic" (Top 4 - Rs 499) | category: "premium" (Bottom 4 - Rs 999)
+    // 8 Font Packages Data (Exact uploaded filenames matched)
     const fontPackages = [
       // === TOP 4: BASIC PACKAGES (Rs -499) ===
       {
@@ -300,7 +299,7 @@
         price: "₹499",
         badge: "BASIC PACK 02",
         subtitle: "Type In Akruti 6.0 / 7.0",
-        image: "",
+        image: "Basic Package 02.png",
         paymentLink: "",
         samples: [
           "ଶୁଭ ବିବାହ ଉତ୍ସବ",
@@ -317,7 +316,7 @@
         price: "₹499",
         badge: "BASIC PACK 03",
         subtitle: "Type In Akruti 6.0 / 7.0",
-        image: "",
+        image: "Basic Package 03.jpg",
         paymentLink: "",
         samples: [
           "ତୁ ମୋ ଜୀବନ ସାଥୀ",
@@ -334,7 +333,7 @@
         price: "₹499",
         badge: "BASIC PACK 04",
         subtitle: "Type In Akruti 6.0 / 7.0",
-        image: "",
+        image: "Basic Package 04.jpg",
         paymentLink: "",
         samples: [
           "ଶୁଭ ପରିଣୟ",
@@ -353,7 +352,7 @@
         price: "₹999",
         badge: "PREMIUM PACK 01",
         subtitle: "Type In Akruti 6.0 / 7.0",
-        image: "",
+        image: "Premium Packege 01.jpg",
         paymentLink: "",
         samples: [
           "ନୂଆ ଓଡ଼ିଆ ଗୀତ",
@@ -370,7 +369,7 @@
         price: "₹999",
         badge: "PREMIUM PACK 02",
         subtitle: "Type In Akruti 6.0 / 7.0",
-        image: "",
+        image: "Premium Packege 02.jpg",
         paymentLink: "",
         samples: [
           "ଉତ୍କଳ ଦିବସ",
@@ -387,7 +386,7 @@
         price: "₹999",
         badge: "PREMIUM PACK 03",
         subtitle: "Type In Akruti 6.0 / 7.0",
-        image: "",
+        image: "Premium Packege 03.jpg",
         paymentLink: "",
         samples: [
           "ମନ ମୟୂରୀ",
@@ -404,7 +403,7 @@
         price: "₹999",
         badge: "PREMIUM PACK 04",
         subtitle: "Type In Akruti 6.0 / 7.0",
-        image: "",
+        image: "Premium Package 04.jpg",
         paymentLink: "",
         samples: [
           "ଶ୍ରୀ ଜଗନ୍ନାଥ",
@@ -416,7 +415,7 @@
       }
     ];
 
-    // Softwares Data
+    // Softwares Data (With your uploaded thumbnail images)
     const softwaresList = [
       {
         id: "akshar-pro",
@@ -425,6 +424,7 @@
         priceLabel: "Price",
         price: "Rs-3499/- Only",
         tag: "MOST POPULAR",
+        image: "Akshar Pro IME.jpg",
         buttonText: "Contact Us",
         customLink: "",
         comingSoon: false,
@@ -443,6 +443,7 @@
         priceLabel: "ପ୍ରତି PC ପାଇଁ",
         price: "Rs-999/-",
         tag: "LIFETIME LICENSE",
+        image: "Odia Unicode Converter.png",
         buttonText: "Download",
         customLink: "https://drive.google.com/file/d/1pN7HQtgWdLK3NoA-CHJZ4A-qeSRY4JBL/view?usp=sharing",
         comingSoon: false,
@@ -508,6 +509,7 @@
         priceLabel: "Status",
         price: "Coming Soon",
         tag: "COMING SOON",
+        image: "",
         buttonText: "Coming Soon",
         customLink: "",
         comingSoon: true,
@@ -673,6 +675,12 @@
           ? sw.customLink.trim()
           : `https://wa.me/${WHATSAPP_NUMBER}?text=${waMsg}`;
 
+        const swImageHTML = (sw.image && sw.image.trim() !== "")
+          ? `<div class="mb-4 rounded-xl overflow-hidden border border-sky-400/30 bg-black aspect-video flex items-center justify-center">
+               <img src="${encodeURI(sw.image)}" alt="${sw.name}" class="w-full h-full object-cover" />
+             </div>`
+          : "";
+
         const actionBtn = sw.comingSoon
           ? `<button disabled class="bg-slate-700/70 text-blue-200/70 border border-blue-500/30 font-bold text-sm px-5 py-2.5 rounded-xl cursor-not-allowed">
                ${sw.buttonText}
@@ -690,6 +698,7 @@
         return `
           <div class="glass-card rounded-2xl p-5 transition-all duration-200 flex flex-col justify-between odia-text">
             <div>
+              ${swImageHTML}
               <div class="flex items-center justify-between gap-2 mb-3">
                 <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-sky-500/20 text-sky-300 border border-sky-400/30">
                   ${sw.tag}
